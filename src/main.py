@@ -8,7 +8,7 @@ from api.main import app, init_admin_user
 from api.routers.settings import set_settings_change_callback
 from api.routers.status import set_controller
 from application.controller import UpdateDnsController
-from infrastructure.clients.ipify_client import IpifyClient
+from infrastructure.clients.http_ip_client import create_ip_provider
 from infrastructure.clients.ovh_client import OvhClient
 from infrastructure.database import (
     SqliteRepository,
@@ -161,7 +161,7 @@ def main():
     repository = SqliteRepository()
 
     # Create dependencies
-    ip_provider = IpifyClient()
+    ip_provider = create_ip_provider()
     dns_updater = OvhClient()
 
     # Create controller with SQLite repository

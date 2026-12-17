@@ -18,6 +18,20 @@
 | `FORWARDED_ALLOW_IPS` | `127.0.0.1,::1` | Reverse proxy addresses (IPs or CIDR ranges, comma-separated) trusted to send `X-Forwarded-For`. Needed for per-client rate limits behind a proxy; see [Behind a reverse proxy](#behind-a-reverse-proxy). |
 | `LOGGER_NAME` | `ovh-dyndns` | Logger name |
 | `LOGGER_LEVEL` | `INFO` | Initial log level |
+| `IP_PROVIDER` | `ipify` | Public IP lookup service: `ipify`, `ifconfig_me`, `icanhazip`, `ipinfo`, or `checkip`. Read once at startup; an unknown value stops the app with an error listing the valid names. |
+
+### Public IP provider
+
+| Value | Endpoint |
+|-------|----------|
+| `ipify` (default) | `https://api.ipify.org` |
+| `ifconfig_me` | `https://ifconfig.me/ip` |
+| `icanhazip` | `https://icanhazip.com` |
+| `ipinfo` | `https://ipinfo.io/ip` |
+| `checkip` | `https://checkip.amazonaws.com` |
+
+`ifconfig_me` and `icanhazip` may return an IPv6 address on dual-stack hosts;
+pick a provider whose endpoint returns the address family you need.
 
 ## Settings (Configurable via UI)
 
@@ -146,6 +160,11 @@ ADMIN_USERNAME=admin
 LOGGER_LEVEL=INFO
 
 # ── Optional ─────────────────────────────────────────────────────────────────
+
+# Public IP lookup service: ipify | ifconfig_me | icanhazip | ipinfo | checkip
+# Default: ipify. ifconfig_me and icanhazip may return IPv6 on dual-stack
+# hosts; pick an endpoint that returns the address family you need.
+# IP_PROVIDER=ipify
 
 # Initial admin password.
 # If not set, the default is 'admin' and the service will require a password
