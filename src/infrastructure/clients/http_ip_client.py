@@ -14,6 +14,8 @@ PROVIDER_URLS = {
     "icanhazip": "https://icanhazip.com",
     "ipinfo": "https://ipinfo.io/ip",
     "checkip": "https://checkip.amazonaws.com",
+    "ipify_v6": "https://api6.ipify.org",
+    "icanhazip_v6": "https://ipv6.icanhazip.com",
 }
 
 DEFAULT_PROVIDER = "ipify"

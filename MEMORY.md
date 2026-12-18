@@ -7,7 +7,7 @@
 
 - **Decision**: hexagonal architecture (ports & adapters) with strict layer separation: `domain`, `application`, `api`, `infrastructure`. **Why**: the project connects to external services (OVH API and the selected public IP provider), which need to be swappable without touching business logic. **Date**: 2024-01.
 
-- **Decision**: the public IP service is selected with the `IP_PROVIDER` env var (`ipify` default; `ifconfig_me`, `icanhazip`, `ipinfo`, `checkip`). `HttpIpProvider` is one plain-text URL client; there is no class per service. **Why**: every supported service answers a GET with a plain-text IP, so only the URL differs. Read once at startup. **Date**: 2026-12.
+- **Decision**: the public IP service is selected with the `IP_PROVIDER` env var (`ipify` default; `ifconfig_me`, `icanhazip`, `ipinfo`, `checkip`; IPv6-only `ipify_v6`, `icanhazip_v6`). `HttpIpProvider` is one plain-text URL client; there is no class per service. **Why**: every supported service answers a GET with a plain-text IP, so only the URL differs. Read once at startup. **Date**: 2026-12.
 
 - **Decision**: SQLite over a client-server database. **Why**: single-process, single-user tool that runs in one Docker container. Operational simplicity outweighs the scalability limitations. **Date**: 2024-01.
 

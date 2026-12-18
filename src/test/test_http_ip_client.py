@@ -50,6 +50,18 @@ class TestHttpIpProvider(unittest.TestCase):
 
     @patch("infrastructure.clients.http_ip_client.requests.get")
     @patch("infrastructure.clients.http_ip_client.Logger.get_logger")
+    def test_get_public_ip_accepts_ipv6(self, mock_get_logger, mock_get):
+        """An IPv6 response is parsed and returned as-is."""
+        mock_response = MagicMock(text="2001:db8::1\n")
+        mock_response.raise_for_status = MagicMock()
+        mock_get.return_value = mock_response
+
+        client = HttpIpProvider(url="https://example.test/ip", name="example")
+        result = client.get_public_ip()
+        self.assertEqual(str(result), "2001:db8::1")
+
+    @patch("infrastructure.clients.http_ip_client.requests.get")
+    @patch("infrastructure.clients.http_ip_client.Logger.get_logger")
     def test_get_public_ip_raises_on_request_exception(self, mock_get_logger, mock_get):
         """Network errors from ``requests`` are wrapped in ``RuntimeError``."""
         mock_get.side_effect = requests.RequestException("Network error")
@@ -123,6 +135,11 @@ class TestCreateIpProvider(unittest.TestCase):
             provider = create_ip_provider()
         self.assertEqual(provider.name, "ifconfig_me")
         self.assertEqual(provider.url, PROVIDER_URLS["ifconfig_me"])
+
+    def test_ipv6_providers_point_to_ipv6_only_endpoints(self):
+        """The IPv6 provider names map to IPv6-only endpoints."""
+        self.assertEqual(PROVIDER_URLS["ipify_v6"], "https://api6.ipify.org")
+        self.assertEqual(PROVIDER_URLS["icanhazip_v6"], "https://ipv6.icanhazip.com")
 
     @patch("infrastructure.clients.http_ip_client.Logger.get_logger")
     def test_unknown_provider_raises(self, mock_get_logger):
