@@ -178,7 +178,7 @@ The application uses **hexagonal architecture** (ports and adapters). The depend
 
 **Adapters** — concrete implementations in `infrastructure/`: `HttpIpProvider` (public IP service selected via `IP_PROVIDER`), `OvhClient`, `SqliteRepository`
 
-**Wiring** — `main.py` instantiates adapters and injects them into the application layer.
+**Wiring** — `main.py` instantiates adapters and injects them into the application layer. `TestMainWiring` (`src/test/test_main.py`) runs `main()` with every boot step mocked and checks that the controller receives the IP provider built from `IP_PROVIDER`.
 
 This makes every adapter independently mockable in tests, and swappable without touching business logic.
 
@@ -232,7 +232,7 @@ Follow the hexagonal architecture:
 2. **New adapter** — implement the port in `src/infrastructure/`
 3. **New API endpoint** — add a router in `src/api/routers/`, register it in `src/api/main.py`
 4. **New database model** — add to `src/infrastructure/database/models.py`
-5. **Wire it up** — inject the new adapter in `main.py`
+5. **Wire it up** — inject the new adapter in `main.py` and assert it in `TestMainWiring` (`src/test/test_main.py`)
 
 Always write tests for new code. The CI coverage gate is 90%.
 
