@@ -17,6 +17,7 @@ services:
       DATABASE_PATH: /app/data/dyndns.db
       JWT_SECRET: dev-secret-key-change-in-prod
       ADMIN_PASSWORD: admin123
+      ENABLE_API_DOCS: 1
     volumes:
       - ../src/:/app
       - ./data:/app/data

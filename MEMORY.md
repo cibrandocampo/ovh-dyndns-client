@@ -17,6 +17,8 @@
 
 - **Decision**: every response except Swagger UI/ReDoc carries a strict `Content-Security-Policy` (`'self'` only, see `src/api/main.py`). **Why**: limits the damage of any future XSS, since the JWT lives in `localStorage`. **How to apply**: the dashboard must not use inline `<script>`, `<style>`, `style="..."` or `onclick`-style attributes; row buttons use `data-action` handled by a delegated listener in `app.js`. `e2e/tests/csp.spec.js` fails on any violation. **Date**: 2026-11.
 
+- **Decision**: Swagger UI, ReDoc and `/openapi.json` are only served with `ENABLE_API_DOCS=1` (set in the dev compose). **Why**: they need no login, and they are the only pages exempt from the strict CSP. **How to apply**: tests that hit them must set the variable before `create_app()`; tests of the default must clear it, since the dev container sets it. **Date**: 2026-12.
+
 ## Gotchas
 
 - **Dev compose file extension**: the dev stack uses `.yaml` (not `.yml`): `dev/docker-compose.yaml`. Commands that use `.yml` will fail silently or fall back to the prod compose.
