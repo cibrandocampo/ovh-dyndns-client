@@ -40,8 +40,16 @@ CONTENT_SECURITY_POLICY = (
 
 def create_app() -> FastAPI:
     """Create and configure the FastAPI application."""
+    # Swagger UI, ReDoc and the OpenAPI schema are public, so they are only
+    # served when `ENABLE_API_DOCS=1` (set in the dev compose).
+    docs_enabled = os.getenv("ENABLE_API_DOCS") == "1"
     application = FastAPI(
-        title="OVH DynDNS Client", description="API for managing OVH DynDNS hosts", version=APP_VERSION
+        title="OVH DynDNS Client",
+        description="API for managing OVH DynDNS hosts",
+        version=APP_VERSION,
+        docs_url="/docs" if docs_enabled else None,
+        redoc_url="/redoc" if docs_enabled else None,
+        openapi_url="/openapi.json" if docs_enabled else None,
     )
 
     # Wire the rate limiter into the app: state.limiter is the convention slowapi

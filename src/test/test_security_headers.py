@@ -3,6 +3,7 @@
 import os
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from cryptography.fernet import Fernet
 from fastapi.testclient import TestClient
@@ -50,7 +51,9 @@ class TestSecurityHeaders(unittest.TestCase):
 
     def test_api_docs_keep_working_without_the_strict_csp(self):
         """Swagger UI loads its assets from a CDN and uses an inline script."""
-        response = self.client.get("/docs")
+        with patch.dict(os.environ, {"ENABLE_API_DOCS": "1"}):
+            client = TestClient(create_app())
+        response = client.get("/docs")
         self.assertEqual(response.status_code, 200)
         self.assertNotIn("Content-Security-Policy", response.headers)
         self.assertEqual(response.headers["X-Frame-Options"], "DENY")
