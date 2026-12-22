@@ -1,9 +1,10 @@
-"""Tests for `main.launch_scheduler`.
+"""Tests for `main`.
 
-The rest of `main.main()` is the application entrypoint and is not
-unit-tested (it boots the DB, runs migrations, starts uvicorn). The
-scheduler-launch helper is the one piece carrying real branching logic
-(env-var-driven enable/disable), so we test it in isolation.
+`main.main()` is the application entrypoint (it boots the DB, runs
+migrations, starts uvicorn), so it is only tested for its dependency
+wiring, with every boot step mocked. The scheduler-launch helper is the
+one piece carrying real branching logic (env-var-driven enable/disable),
+so we test it in isolation.
 """
 
 import os
@@ -190,6 +191,46 @@ class TestOnSettingsChange(unittest.TestCase):
 
     def test_without_scheduler_is_a_noop(self):
         main_module.on_settings_change({"update_interval": 60}, scheduler=None)
+
+
+class TestMainWiring(unittest.TestCase):
+    @patch("main.uvicorn")
+    @patch("main.start_scheduler")
+    @patch("main.set_controller")
+    @patch("main.UpdateDnsController")
+    @patch("main.OvhClient")
+    @patch("main.create_ip_provider")
+    @patch("main.SqliteRepository")
+    @patch("main.init_admin_user")
+    @patch("main.migrate_plaintext_passwords", return_value=0)
+    @patch("main.get_or_create_encryption_key")
+    @patch("main.has_encrypted_hosts", return_value=False)
+    @patch("main.get_or_create_jwt_secret")
+    @patch("main.init_db")
+    def test_controller_uses_the_configured_ip_provider(
+        self,
+        _init_db,
+        _jwt_secret,
+        _has_encrypted_hosts,
+        _encryption_key,
+        _migrate,
+        _init_admin_user,
+        _repository_cls,
+        mock_create_ip_provider,
+        _ovh_client_cls,
+        mock_controller_cls,
+        _set_controller,
+        _start_scheduler,
+        _uvicorn,
+    ):
+        """The controller receives the provider built from `IP_PROVIDER`."""
+        main_module.main()
+
+        mock_create_ip_provider.assert_called_once_with()
+        self.assertIs(
+            mock_controller_cls.call_args.kwargs["ip_provider"],
+            mock_create_ip_provider.return_value,
+        )
 
 
 if __name__ == "__main__":
