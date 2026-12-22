@@ -131,7 +131,7 @@ src/
 │   └── hostconfig.py             # Host configuration model
 ├── infrastructure/               # Concrete adapters (implements ports)
 │   ├── clients/
-│   │   ├── ipify_client.py       # Implements IpProvider
+│   │   ├── http_ip_client.py     # Implements IpProvider (selects service via IP_PROVIDER)
 │   │   └── ovh_client.py         # Implements DnsUpdater
 │   ├── database/
 │   │   ├── models.py             # SQLAlchemy models
@@ -169,14 +169,14 @@ The application uses **hexagonal architecture** (ports and adapters). The depend
               ┌───────────────┼───────────────┐
               ▼               ▼               ▼
 ┌─────────────────┐ ┌─────────────────┐ ┌─────────────────┐
-│   SQLite        │ │   Ipify         │ │   OVH API       │
+│   SQLite        │ │   Public IP     │ │   OVH API       │
 │   Repository    │ │   Client        │ │   Client        │
 └─────────────────┘ └─────────────────┘ └─────────────────┘
 ```
 
 **Ports** — abstract interfaces in `application/ports/`: `IpProvider`, `DnsUpdater`, `IpStateStore`, `HostsRepository`
 
-**Adapters** — concrete implementations in `infrastructure/`: `IpifyClient`, `OvhClient`, `SqliteRepository`
+**Adapters** — concrete implementations in `infrastructure/`: `HttpIpProvider` (public IP service selected via `IP_PROVIDER`), `OvhClient`, `SqliteRepository`
 
 **Wiring** — `main.py` instantiates adapters and injects them into the application layer.
 

@@ -18,6 +18,27 @@
 | `FORWARDED_ALLOW_IPS` | `127.0.0.1,::1` | Reverse proxy addresses (IPs or CIDR ranges, comma-separated) trusted to send `X-Forwarded-For`. Needed for per-client rate limits behind a proxy; see [Behind a reverse proxy](#behind-a-reverse-proxy). |
 | `LOGGER_NAME` | `ovh-dyndns` | Logger name |
 | `LOGGER_LEVEL` | `INFO` | Initial log level |
+| `IP_PROVIDER` | `ipify` | Public IP lookup service: `ipify`, `ifconfig_me`, `icanhazip`, `ipinfo`, `checkip`, `ipify_v6`, or `icanhazip_v6`. Read once at startup; an unknown value stops the app with an error listing the valid names. |
+
+### Public IP provider
+
+| Value | Endpoint |
+|-------|----------|
+| `ipify` (default) | `https://api.ipify.org` |
+| `ifconfig_me` | `https://ifconfig.me/ip` |
+| `icanhazip` | `https://icanhazip.com` |
+| `ipinfo` | `https://ipinfo.io/ip` |
+| `checkip` | `https://checkip.amazonaws.com` |
+| `ipify_v6` | `https://api6.ipify.org` |
+| `icanhazip_v6` | `https://ipv6.icanhazip.com` |
+
+`ifconfig_me` and `icanhazip` may return an IPv6 address on dual-stack hosts;
+pick a provider whose endpoint returns the address family you need.
+
+The application sends whichever address family the provider returns, and OVH
+updates the matching DynHost record. For an AAAA-only setup, create only an
+AAAA DynHost record (TTL 60) and select `ipify_v6` or `icanhazip_v6`; these
+IPv6-only endpoints require IPv6 connectivity.
 
 ## Settings (Configurable via UI)
 
@@ -146,6 +167,13 @@ ADMIN_USERNAME=admin
 LOGGER_LEVEL=INFO
 
 # ── Optional ─────────────────────────────────────────────────────────────────
+
+# Public IP lookup service: ipify | ifconfig_me | icanhazip | ipinfo | checkip |
+#   ipify_v6 | icanhazip_v6
+# Default: ipify. Use ipify_v6 or icanhazip_v6 for an AAAA-only setup (IPv6-only
+# endpoints; requires IPv6 connectivity). ifconfig_me and icanhazip may return
+# either family on dual-stack hosts.
+# IP_PROVIDER=ipify
 
 # Initial admin password.
 # If not set, the default is 'admin' and the service will require a password
