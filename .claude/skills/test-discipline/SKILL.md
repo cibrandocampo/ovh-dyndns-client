@@ -83,6 +83,17 @@ If the failure points to infrastructure (build pipeline, caching, env mismatch):
 - [ ] Every infra gotcha I hit is in MEMORY.md if it could bite next time.
 - [ ] Evidence table in the task file references **real command output**, not prose.
 
+## In this project
+
+| Suite | Runs with | Notes |
+|---|---|---|
+| Backend | `python -m pytest test/ --cov=. --cov-report=term-missing --cov-fail-under=90` in the dev container (`dev-workflow`) | modules that need the database point `DATABASE_PATH` at a temporary SQLite file; `conftest.py` resets the login rate limiter before every test; env vars set in a test are restored (`patch.dict(os.environ)`): the dev container sets some (`ENABLE_API_DOCS=1`) |
+| Dashboard | no unit tests | the dashboard JS is covered only by E2E |
+| End-to-end | Playwright in the `ovh-dyndns-e2e` image against the running dev app (`dev-workflow`) | rebuild the image after changing a spec (it bakes the tests in); `playwright.config.js` sets `retries: 1`, so pass `--retries=0` for the three green runs; never trigger a real OVH update (mock `/api/status/trigger`) |
+
+"Three consecutive green runs" means three runs of the suite you touched. Evidence files go to
+`docs/tasks/evidence/<task>/` (git-ignored).
+
 ## Why This Matters
 
 A false-negative test — one that passes while the feature is broken — creates direct user impact. The cost of strict discipline now is much smaller than the cost of a regression hitting real users later.

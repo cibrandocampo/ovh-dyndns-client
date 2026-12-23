@@ -145,3 +145,6 @@ site/public/screenshots
 
 # Playwright session saved by e2e/global-setup.js
 e2e/.auth/
+
+# Local QA evidence written by the dev workflow (.claude/commands, .claude/agents/qa.md)
+docs/tasks/evidence/

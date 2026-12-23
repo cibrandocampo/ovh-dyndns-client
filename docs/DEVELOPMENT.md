@@ -239,27 +239,43 @@ Always write tests for new code. The CI coverage gate is 90%.
 ## Claude Code
 
 This project is developed with [Claude Code](https://claude.ai/code), Anthropic's AI coding assistant.
-
-Custom skills are provided in `.claude/skills/` to help Claude understand project conventions, and custom commands in `.claude/commands/` to support a structured development workflow.
-
-### Skills
-
-| Skill | Purpose |
-|-------|---------|
-| `backend-patterns` | Hexagonal architecture, FastAPI patterns, SQLite, testing conventions |
-| `dev-workflow` | Docker commands, environment setup, test and lint commands |
-| `git-conventions` | Commit message format, branch naming, pre-commit hook |
+`CLAUDE.md` holds the working rules; `.claude/` holds the skills, commands and agents. The workflow comes
+from [fastapi-react-template](https://github.com/cibrandocampo/fastapi-react-template).
 
 ### Commands
 
 | Command | Purpose |
 |---------|---------|
-| `/dev-1-plan` | Plan a new feature — produces a design doc in `docs/plans/` |
-| `/dev-2-tasks` | Break an approved plan into executable task files in `docs/tasks/` |
-| `/dev-3-run` | Implement a single task with full DoD verification and evidence |
-| `/dev-4-qa` | Forensic QA — independent re-verification, produces APPROVED or RETURNED |
-| `/push` | Update docs, commit, create PR, and verify the CI pipeline |
-| `/fix` | Focused bug fix or small change — lightweight path straight to `/push` |
-| `/audit` | Structured audit of a code area — find inconsistencies, propose and apply fixes |
+| `/dev-1-plan` | Plan a new feature with the user; the `refuter` agent tries to break the plan before approval |
+| `/dev-2-tasks` | Split an approved plan into self-contained tasks in `docs/tasks/`, refuted again |
+| `/dev-3-run` | Implement one task, or every pending task of a plan, with QA per task; one commit per task, then the PR |
+| `/dev-4-qa` | Re-run independent QA on one task |
+| `/fix` | Focused fix on its own branch, verified and sent as a PR |
+| `/audit` | Consistency audit of a code area: findings, agreed fixes, PR |
+| `/push` | Update docs, commit, push, open or update the PR, and watch CI until green |
 
-The `dev-1-plan` → `dev-2-tasks` → `dev-3-run` → `dev-4-qa` → `push` pipeline ensures every feature is planned, implemented, independently verified, and CI-green before merging.
+### Agents
+
+| Agent | Purpose |
+|-------|---------|
+| `qa` | Independent QA: re-executes every check, saves evidence to `docs/tasks/evidence/` (git-ignored), returns APPROVED or RETURNED |
+| `refuter` | Tries to prove a plan or a task series wrong before any code is written |
+
+### Skills
+
+| Skill | Purpose |
+|-------|---------|
+| `architecture`, `api-design` | Structure and REST conventions |
+| `backend-patterns` | Hexagonal architecture, FastAPI patterns, SQLite, testing conventions |
+| `frontend-patterns` | Dashboard conventions: CSP-safe events, escaping, tokens, accessibility |
+| `dev-workflow` | Docker commands, environment setup, test, lint and E2E commands |
+| `git-conventions` | Branches, commit format, PR body, pre-commit hook |
+| `test-discipline` | Strict tests, root-cause fixes, three green runs |
+| `security` | Security checklist before committing |
+| `ci` | GitHub Actions conventions |
+| `memory-conventions` | What goes in `MEMORY.md` |
+| `modern-web-guidance`, `frontend-design`, `security-audit` | Vendored third-party skills (Google Chrome, Anthropic, Cloudflare); see each `UPSTREAM.md` |
+
+`.claude/settings.json` allows the project's tools without prompts and denies force pushes, pushes to
+`main`, deleting remote branches or releases, and reading `.env`. Claude merges a PR only when the user
+explicitly asks.

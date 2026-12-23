@@ -214,7 +214,9 @@ The development environment runs entirely inside Docker — no Python on the hos
 
 ## Built with Claude Code
 
-This project is developed with [Claude Code](https://claude.ai/code), Anthropic's AI coding assistant. Custom skills and commands are provided in `.claude/` to maintain project conventions and support a structured dev workflow. See [docs/DEVELOPMENT.md](https://github.com/cibrandocampo/ovh-dyndns-client/blob/main/docs/DEVELOPMENT.md#claude-code) for details.
+This project is developed with [Claude Code](https://claude.ai/code), Anthropic's AI coding assistant. Custom skills, commands and agents are provided in `.claude/` to maintain project conventions and support a structured dev workflow. See [docs/DEVELOPMENT.md](https://github.com/cibrandocampo/ovh-dyndns-client/blob/main/docs/DEVELOPMENT.md#claude-code) for details.
+
+Claude writes most of the code, tests and documentation; the maintainer sets the direction, takes the decisions, and reviews and merges every pull request. Commits do not carry per-commit co-author lines: this section is the attribution for the whole repository.
 
 ## Links
 
