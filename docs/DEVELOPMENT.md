@@ -19,25 +19,25 @@ The app will be available at **http://localhost:8000**.
 
 ```bash
 # Open a shell in the container
-docker compose -f dev/docker-compose.yaml exec ovh_dyndns_dev bash
+docker compose -f dev/docker-compose.yaml exec -w /app ovh-dyndns-dev bash
 
 # Run the application
-docker compose -f dev/docker-compose.yaml exec ovh_dyndns_dev python main.py
+docker compose -f dev/docker-compose.yaml exec -w /app ovh-dyndns-dev python main.py
 
 # Run tests
-docker compose -f dev/docker-compose.yaml exec ovh_dyndns_dev python -m pytest test/ -v
+docker compose -f dev/docker-compose.yaml exec -w /app ovh-dyndns-dev python -m pytest test/ -v
 
 # Run tests with coverage
-docker compose -f dev/docker-compose.yaml exec ovh_dyndns_dev python -m pytest test/ --cov=. --cov-report=term-missing
+docker compose -f dev/docker-compose.yaml exec -w /app ovh-dyndns-dev python -m pytest test/ --cov=. --cov-report=term-missing
 
 # Lint
-docker compose -f dev/docker-compose.yaml exec ovh_dyndns_dev ruff check .
+docker compose -f dev/docker-compose.yaml exec -w /app ovh-dyndns-dev ruff check .
 
 # Check formatting
-docker compose -f dev/docker-compose.yaml exec ovh_dyndns_dev ruff format --check .
+docker compose -f dev/docker-compose.yaml exec -w /app ovh-dyndns-dev ruff format --check .
 
 # Apply formatting
-docker compose -f dev/docker-compose.yaml exec ovh_dyndns_dev ruff format .
+docker compose -f dev/docker-compose.yaml exec -w /app ovh-dyndns-dev ruff format .
 ```
 
 ### Makefile shortcuts (from `dev/`)
