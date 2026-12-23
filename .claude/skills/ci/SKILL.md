@@ -54,7 +54,7 @@ Rebuilds the production Docker image with `no-cache: true` to pick up base image
 3. docker compose -f dev/docker-compose.yaml build ovh_dyndns_dev
 4. docker compose -f dev/docker-compose.yaml run --rm --no-deps ovh_dyndns_dev ruff check .
 5. docker compose -f dev/docker-compose.yaml run --rm --no-deps ovh_dyndns_dev ruff format --check .
-6. docker compose -f dev/docker-compose.yaml run --rm ovh_dyndns_dev python -m pytest test/ --cov=. --cov-report=xml --cov-fail-under=70
+6. docker compose -f dev/docker-compose.yaml run --rm ovh_dyndns_dev python -m pytest test/ --cov=. --cov-report=xml --cov-fail-under=90
 7. upload coverage to Codecov
 ```
 

@@ -45,7 +45,7 @@ docker compose -f dev/docker-compose.yaml exec -w /app ovh-dyndns-dev python -m 
 
 # Tests with coverage
 docker compose -f dev/docker-compose.yaml exec -w /app ovh-dyndns-dev python -m pytest test/ --cov=. --cov-report=term-missing
-docker compose -f dev/docker-compose.yaml exec -w /app ovh-dyndns-dev python -m pytest test/ --cov=. --cov-report=term-missing --cov-fail-under=70
+docker compose -f dev/docker-compose.yaml exec -w /app ovh-dyndns-dev python -m pytest test/ --cov=. --cov-report=term-missing --cov-fail-under=90
 
 # Lint & format
 docker compose -f dev/docker-compose.yaml exec -w /app ovh-dyndns-dev ruff check .

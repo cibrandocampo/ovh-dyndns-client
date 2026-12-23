@@ -47,7 +47,7 @@
 
 - **Dev credentials**: `admin` / `admin123` (set in `dev/docker-compose.yaml` env block).
 - **Dev port**: the app runs on `8000` in both dev and prod containers. No port prefix convention needed (single service).
-- **Coverage threshold**: minimum 70% enforced in CI (`--cov-fail-under=70`).
+- **Coverage threshold**: minimum 90% enforced in CI (`--cov-fail-under=90`).
 
 ## Recurring Patterns
 
