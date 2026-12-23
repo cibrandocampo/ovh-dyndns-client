@@ -71,7 +71,7 @@ def list_hosts(user=Depends(get_current_user)):
 
 - **pytest** in `test/` (relative to the project root, maps to `src/test/` in the container at `/app/test/`)
 - Run: `docker compose -f dev/docker-compose.yaml exec ovh_dyndns_dev python -m pytest test/ -v`
-- Minimum coverage: **70%** (enforced in CI)
+- Minimum coverage: **90%** (enforced in CI)
 - Use `httpx.AsyncClient` or FastAPI's `TestClient` for API tests
 - Mock external calls (OVH API, ipify) in unit tests — never hit real APIs in tests
 
