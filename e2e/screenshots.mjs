@@ -67,6 +67,9 @@ async function login(page) {
 }
 
 async function shoot(page, name) {
+  // Park the pointer in a corner: the last click leaves it over a table row,
+  // which would be captured highlighted.
+  await page.mouse.move(0, 0)
   // `networkidle` waits for fetches triggered by the section render to
   // complete (e.g., /api/history/hostnames when entering History).
   await page.waitForLoadState('networkidle')
