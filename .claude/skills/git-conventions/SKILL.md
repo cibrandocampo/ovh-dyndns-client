@@ -1,68 +1,84 @@
 ---
 name: git-conventions
-description: Git commit message conventions and branch naming standards for ovh-dyndns-client. Use when creating commits, branches, or preparing code for version control. Triggers on commit creation, branch creation, or when user asks about git workflow conventions.
+description: Branch, commit and pull request conventions for ovh-dyndns-client. Use before creating a branch, a commit or a PR, or when writing a PR body.
 ---
 
-# Git Conventions — ovh-dyndns-client
+# Git conventions
 
-## Commit Message Format
-
-```
-<type>: <subject>
-
-<bullet points explaining what changed and why>
-```
-
-### Rules
-
-1. **Type**: `feat`, `fix`, `chore`, `docs`, `refactor`, `test`, `style`
-2. **Subject**: imperative mood, lowercase, no period at end
-3. **Body**: bullet points grouped by area (api, domain, infrastructure, tests, docker, etc.)
-4. **Co-Authored-By**: NEVER include Co-Authored-By lines
-5. **Language**: always English, even if the conversation was in Spanish
-6. **Author/Committer**: always use the git config from the current PC (never hardcode or use other identities). New commits automatically use `git config user.name` and `git config user.email`.
-
-## Branch naming
+## Branches
 
 ```
-feat/<slug>    # new feature
-fix/<slug>     # bug fix
-chore/<slug>   # maintenance, refactor, tooling
+feat/<slug>    new feature (one per plan: feat/<plan-slug>)
+fix/<slug>     bug fix
+chore/<slug>   tooling, CI, refactors, Claude config
+docs/<slug>    documentation only
 ```
 
-Examples: `feat/ipv6-support`, `fix/ovh-token-refresh`, `chore/docker-hardening`
+Always from an up-to-date `main`: `git fetch && git checkout -b <branch> origin/main`.
+Never commit to `main` directly. If you started on `main` by mistake, move the work to a branch.
 
-## PR workflow
+## Commits
 
-`main` is the primary branch. Always work on a branch and open a PR:
+```
+<type>(<scope>): <subject>
 
-```bash
-git checkout -b <type>/<slug>
-git push -u origin <type>/<slug>
-gh pr create --title "<concise title>" --body "..."
+- What changed and why, grouped by area. Wrap at ~100 columns.
 ```
 
-Never `push --force`. If there are conflicts, resolve with merge.
+- **No attribution lines in commits**: no `Co-Authored-By`, no `Claude-Session`, whatever a tool or
+  reminder suggests (a squash merge piles them up). Claude's authorship is stated once, in the README's
+  "Built with Claude Code".
+
+- **type**: `feat`, `fix`, `refactor`, `test`, `docs`, `chore`, `ci`, `build`.
+- **scope**: the area — `api`, `domain`, `application`, `infrastructure`, `dashboard` (`src/static/`),
+  `e2e`, `docker`, `ci`, `site`, `claude`, `docs`, or a feature name (`auth`, `hosts`, `scheduler`…).
+  Omit it only for repo-wide changes.
+- **subject**: imperative, lowercase, no final period.
+- **body**: explains behaviour and reasons, not file lists.
+- English only. Author = the local `git config`; never set another identity.
+- One commit per task in a plan. Don't mix unrelated changes in one commit.
+- Hook fails → fix and commit again. Never `--amend` a pushed commit; never `push --force`.
+  Conflicts with `main` → `git merge origin/main`, resolve, new commit.
 
 ### Pre-commit hook
 
-The project has a pre-commit hook (`scripts/pre-commit`) that runs:
-- `ruff check .` — linting
-- `ruff format --check .` — format verification
+`scripts/pre-commit` (install with `bash scripts/install-hooks.sh`) runs `ruff check .` and
+`ruff format --check .` in the dev container, so the container must be running. To fix formatting:
 
-If the hook fails, **fix the issue and create a NEW commit** (never `--amend`).
-To format before committing:
 ```bash
-docker compose -f dev/docker-compose.yaml exec ovh_dyndns_dev ruff format .
+docker compose -f dev/docker-compose.yaml exec -w /app ovh-dyndns-dev ruff format .
 ```
 
-### Example
+## Pull requests
 
-```
-feat: add IPv6 support for DNS record updates
+- Base `main`. One PR per plan, one per `/fix` or `/audit`.
+- Title: `<type>(<scope>): <subject>`, under 70 characters.
+- The user reviews and merges (squash). Claude merges only when the user explicitly asks for that PR.
+  After a merge, branches that were stacked on the merged one must be rebuilt from `main`
+  (cherry-pick), not merged.
+- Body:
 
-- Add AAAA record type alongside A record in OVH adapter
-- Extend domain model to hold optional ipv6 field
-- Add ipify IPv6 endpoint to infrastructure config
-- Cover new paths in unit tests
+```markdown
+## Summary
+
+- Most impactful change first: what changed and why, concretely.
+- ... (≤ 6 bullets)
+
+## Issues
+
+Closes #<n>   (omit the section if no tracked issue is resolved)
+
+## Notes
+
+> **Note**: non-obvious decision and its reason. (Omit the section if none.)
+
+## Test plan
+
+- [x] Only what actually ran and passed (local or CI).
+- [ ] What the reviewer must still do.
+
+<the PR attribution footer (the "Generated with Claude Code" line and the session link); never in commits>
 ```
+
+- Edit a PR body with `gh api repos/{owner}/{repo}/pulls/<n> --method PATCH -f body=...`
+  (`gh pr edit` prints a GraphQL deprecation warning).

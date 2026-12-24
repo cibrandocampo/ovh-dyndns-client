@@ -70,7 +70,7 @@ def list_hosts(user=Depends(get_current_user)):
 ## Testing
 
 - **pytest** in `test/` (relative to the project root, maps to `src/test/` in the container at `/app/test/`)
-- Run: `docker compose -f dev/docker-compose.yaml exec ovh_dyndns_dev python -m pytest test/ -v`
+- Run: `docker compose -f dev/docker-compose.yaml exec -w /app ovh-dyndns-dev python -m pytest test/ -v`
 - Minimum coverage: **90%** (enforced in CI)
 - Use `httpx.AsyncClient` or FastAPI's `TestClient` for API tests
 - Mock external calls (OVH API, ipify) in unit tests — never hit real APIs in tests
@@ -84,8 +84,8 @@ def list_hosts(user=Depends(get_current_user)):
 ## Formatting & linting
 
 - **ruff** for linting and formatting — config in `src/pyproject.toml`
-- Format before committing: `docker compose -f dev/docker-compose.yaml exec ovh_dyndns_dev ruff format .`
-- Lint: `docker compose -f dev/docker-compose.yaml exec ovh_dyndns_dev ruff check .`
+- Format before committing: `docker compose -f dev/docker-compose.yaml exec -w /app ovh-dyndns-dev ruff format .`
+- Lint: `docker compose -f dev/docker-compose.yaml exec -w /app ovh-dyndns-dev ruff check .`
 - The pre-commit hook enforces both automatically
 
 ## Environment variables

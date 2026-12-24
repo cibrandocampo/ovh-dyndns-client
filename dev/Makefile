@@ -32,27 +32,27 @@ down:
 
 # Open a shell in the development container
 shell:
-	docker compose -f docker-compose.yaml exec ovh_dyndns_dev bash
+	docker compose -f docker-compose.yaml exec -w /app ovh-dyndns-dev bash
 
 # Run tests
 test:
-	docker compose -f docker-compose.yaml exec ovh_dyndns_dev python -m pytest test/ -v
+	docker compose -f docker-compose.yaml exec -w /app ovh-dyndns-dev python -m pytest test/ -v
 
 # Run tests with coverage
 test-cov:
-	docker compose -f docker-compose.yaml exec ovh_dyndns_dev python -m pytest test/ --cov=. --cov-report=term-missing
+	docker compose -f docker-compose.yaml exec -w /app ovh-dyndns-dev python -m pytest test/ --cov=. --cov-report=term-missing
 
 # Run linting
 lint:
-	docker compose -f docker-compose.yaml exec ovh_dyndns_dev ruff check .
+	docker compose -f docker-compose.yaml exec -w /app ovh-dyndns-dev ruff check .
 
 # Run linting and auto-fix
 lint-fix:
-	docker compose -f docker-compose.yaml exec ovh_dyndns_dev ruff check --fix .
+	docker compose -f docker-compose.yaml exec -w /app ovh-dyndns-dev ruff check --fix .
 
 # Format code
 format:
-	docker compose -f docker-compose.yaml exec ovh_dyndns_dev ruff format .
+	docker compose -f docker-compose.yaml exec -w /app ovh-dyndns-dev ruff format .
 
 # Clean up
 clean:
@@ -65,4 +65,4 @@ logs:
 
 # Run the application in development mode
 run:
-	docker compose -f docker-compose.yaml exec ovh_dyndns_dev python main.py
+	docker compose -f docker-compose.yaml exec -w /app ovh-dyndns-dev python main.py
