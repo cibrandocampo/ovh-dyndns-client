@@ -45,7 +45,7 @@
 
 <img src="https://raw.githubusercontent.com/cibrandocampo/ovh-dyndns-client/main/docs/dashboard-hosts.png" align="left" width="380" alt="Hosts management screen with a list of configured OVH DynHost entries and their credentials"/>
 
-Each host corresponds to a DynHost entry in your OVH control panel. Add as many as you need — subdomains, multiple domains, different zones — each with its own OVH credentials. The client updates them all in parallel on every IP change.
+Each host corresponds to a DynHost entry in your OVH control panel. Add as many as you need — subdomains, multiple domains, different zones — each with its own OVH credentials. The client updates them all on every IP change.
 
 Creating a host takes seconds: hostname, OVH username, and password. That is all the client needs to keep the record in sync. Hosts can be edited or removed at any time without restarting the service.
 
@@ -67,7 +67,7 @@ Log verbosity is controlled by the `LOGGER_LEVEL` environment variable (`DEBUG`,
 
 ## Features
 
-- **Web Interface** — Manage hosts, view status and history from a browser
+- **Web Interface** — Manage hosts, view status and history from a browser; responsive, with light and dark themes, and usable by keyboard and screen reader
 - **REST API** — Full-featured API with JWT authentication
 - **SQLite Database** — Persistent storage, no external dependencies
 - **Auto-updates** — Detects IP changes and updates DNS records automatically
@@ -94,7 +94,7 @@ services:
     volumes:
       - ovh-dyndns-data:/app/data
     healthcheck:
-      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:${API_PORT:-8000}/health"]
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://127.0.0.1:${API_PORT:-8000}/health"]
       interval: 30s
       timeout: 10s
       retries: 3

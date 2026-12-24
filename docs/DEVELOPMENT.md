@@ -69,6 +69,10 @@ The hook runs `ruff check` and `ruff format --check` inside the dev container. T
 
 If the hook fails, fix the issue and create a **new commit** — never `--amend`.
 
+## Memory use
+
+The production image runs Python with `PYTHONOPTIMIZE=2` (no docstrings, no `assert`) and ships the matching bytecode, which saves about 5 MB of RAM. The dev image does not, so do not rely on `assert` or on `__doc__` in application code. Almost all the remaining memory is imported libraries, so weigh the import cost before adding a dependency.
+
 ## Dependencies
 
 Python dependencies are declared in `requirements.in` (runtime) and `dev/requirements.in` (dev-only, constrained by the runtime lockfile). The `requirements.txt` next to each one is a lockfile, pinned with hashes, and every image and CI job installs from it with `--require-hashes`.

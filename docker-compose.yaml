@@ -11,7 +11,7 @@ services:
     volumes:
       - ovh-dyndns-data:/app/data
     healthcheck:
-      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:${API_PORT:-8000}/health"]
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://127.0.0.1:${API_PORT:-8000}/health"]
       interval: 30s
       timeout: 10s
       retries: 3

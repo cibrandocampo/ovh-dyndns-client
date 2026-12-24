@@ -28,13 +28,18 @@ SECURITY_HEADERS = {
     "X-Content-Type-Options": "nosniff",
     "X-Frame-Options": "DENY",
     "Referrer-Policy": "no-referrer",
+    "Cross-Origin-Opener-Policy": "same-origin",
+    "Cross-Origin-Resource-Policy": "same-origin",
+    "Permissions-Policy": "camera=(), geolocation=(), microphone=()",
 }
 
 # The dashboard only loads its own files, so everything else is refused,
-# including inline scripts, styles and event handlers.
+# including inline scripts, styles and event handlers. Trusted Types also block
+# the DOM sinks that parse HTML (innerHTML and similar).
 CONTENT_SECURITY_POLICY = (
     "default-src 'self'; script-src 'self'; style-src 'self'; "
-    "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    "object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; "
+    "require-trusted-types-for 'script'; trusted-types 'none'"
 )
 
 
@@ -65,6 +70,8 @@ def create_app() -> FastAPI:
     async def security_headers(request, call_next):
         response = await call_next(request)
         response.headers.update(SECURITY_HEADERS)
+        # Revalidate every time, so an upgrade never mixes old and new files.
+        response.headers.setdefault("Cache-Control", "no-cache")
         if request.url.path not in docs_paths:
             response.headers["Content-Security-Policy"] = CONTENT_SECURITY_POLICY
         return response
