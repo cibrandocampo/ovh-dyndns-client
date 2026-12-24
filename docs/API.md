@@ -204,7 +204,7 @@ curl -X PUT http://localhost:8000/api/settings/ \
 
 ## Interactive Documentation
 
-Off by default. Set `ENABLE_API_DOCS=1` (see [Configuration](CONFIGURATION.md)) to serve:
+Off by default, and meant for development and pre-production only. Set `ENABLE_API_DOCS=1` (see [Configuration](CONFIGURATION.md)) to serve:
 
 - **Swagger UI**: http://localhost:8000/docs
 - **ReDoc**: http://localhost:8000/redoc

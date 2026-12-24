@@ -3,268 +3,336 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="text-scale" content="scale">
+    <meta name="color-scheme" content="light dark">
     <title>OVH DynDNS Client</title>
-    <link rel="icon" href="/static/icons/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/svg+xml" href="/static/icons/source.svg" />
-    <link rel="apple-touch-icon" href="/static/icons/apple-touch-icon-180x180.png" />
-    <link rel="manifest" href="/static/icons/manifest.json" />
-    <meta name="theme-color" content="#454961" />
-    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="icon" href="/static/icons/favicon.ico" sizes="any">
+    <link rel="icon" type="image/svg+xml" href="/static/icons/source.svg">
+    <link rel="apple-touch-icon" href="/static/icons/apple-touch-icon-180x180.png">
+    <link rel="manifest" href="/static/icons/manifest.json">
+    <meta name="theme-color" content="#454961">
+    <link rel="stylesheet" href="/static/css/style.css?v=2">
+    <script src="/static/js/app.js?v=2" defer></script>
 </head>
 <body>
-    <div id="app">
-        <!-- Login Page -->
-        <div id="login-page" class="page">
-            <div class="login-container">
-                <img src="/static/icons/source.svg" alt="OVH DynDNS Client" class="login-logo" />
-                <h1>OVH DynDNS Client</h1>
-                <form id="login-form">
-                    <div class="form-group">
-                        <label for="username">Username</label>
-                        <input type="text" id="username" name="username" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="password">Password</label>
-                        <input type="password" id="password" name="password" required>
-                    </div>
-                    <button type="submit" class="btn btn-primary">Login</button>
-                    <div id="login-error" class="error-message"></div>
-                </form>
-            </div>
-        </div>
-
-        <!-- Change Password Page -->
-        <div id="change-password-page" class="page hidden">
-            <div class="login-container">
-                <h1>Change Password</h1>
-                <p class="info-text">
-                    <svg class="icon icon-sm"><use href="/static/icons.svg#i-alert-triangle"/></svg>
-                    You must change your password before continuing.
-                </p>
-                <form id="change-password-form">
-                    <div class="form-group">
-                        <label for="current-password">Current Password</label>
-                        <input type="password" id="current-password" name="current_password" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="new-password">New Password</label>
-                        <input type="password" id="new-password" name="new_password" required minlength="6">
-                    </div>
-                    <div class="form-group">
-                        <label for="confirm-password">Confirm New Password</label>
-                        <input type="password" id="confirm-password" name="confirm_password" required minlength="6">
-                    </div>
-                    <button type="submit" class="btn btn-primary">Change Password</button>
-                    <div id="change-password-error" class="error-message"></div>
-                </form>
-            </div>
-        </div>
-
-        <!-- Dashboard -->
-        <div id="dashboard" class="page hidden">
-            <nav class="navbar">
-                <div class="nav-brand">
-                    <img src="/static/icons/source.svg" alt="OVH DynDNS Client" class="brand-logo" />
-                    <span class="nav-brand-label">OVH DynDNS Client</span>
+    <!-- Login page -->
+    <main id="login-page" class="page">
+        <div class="login-container">
+            <img src="/static/icons/source.svg" alt="" width="72" height="72" class="login-logo">
+            <h1>OVH DynDNS Client</h1>
+            <form id="login-form" method="post">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" required>
                 </div>
-                <div class="nav-links">
-                    <a href="#" data-section="status" class="nav-link active" aria-label="Status">
-                        <svg class="icon icon-sm"><use href="/static/icons.svg#i-activity"/></svg>
-                        <span class="nav-link-label">Status</span>
-                    </a>
-                    <a href="#" data-section="hosts" class="nav-link" aria-label="Hosts">
-                        <svg class="icon icon-sm"><use href="/static/icons.svg#i-server"/></svg>
-                        <span class="nav-link-label">Hosts</span>
-                    </a>
-                    <a href="#" data-section="history" class="nav-link" aria-label="History">
-                        <svg class="icon icon-sm"><use href="/static/icons.svg#i-clock"/></svg>
-                        <span class="nav-link-label">History</span>
-                    </a>
-                    <a href="#" data-section="settings" class="nav-link" aria-label="Settings">
-                        <svg class="icon icon-sm"><use href="/static/icons.svg#i-settings"/></svg>
-                        <span class="nav-link-label">Settings</span>
-                    </a>
-                    <a href="#" id="logout-link" class="nav-link" aria-label="Logout">
-                        <svg class="icon icon-sm"><use href="/static/icons.svg#i-log-out"/></svg>
-                        <span class="nav-link-label">Logout</span>
-                    </a>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" autocomplete="current-password" enterkeyhint="done" required>
+                    <button type="button" class="btn-text" data-toggle-passwords aria-pressed="false">Show password</button>
                 </div>
+                <button type="submit" class="btn btn-primary">Log in</button>
+                <p id="login-error" class="error-message" role="alert"></p>
+            </form>
+        </div>
+    </main>
+
+    <!-- Change password page -->
+    <main id="change-password-page" class="page hidden">
+        <div class="login-container">
+            <h1 tabindex="-1">Change password</h1>
+            <p class="info-text">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="/static/icons.svg#i-alert-triangle"/></svg>
+                You must change your password before continuing.
+            </p>
+            <form id="change-password-form" method="post">
+                <div class="form-group">
+                    <label for="current-password">Current password</label>
+                    <input type="password" id="current-password" name="current_password" autocomplete="current-password" enterkeyhint="next" required>
+                </div>
+                <div class="form-group">
+                    <label for="new-password">New password</label>
+                    <small id="new-password-hint">At least 6 characters</small>
+                    <input type="password" id="new-password" name="new_password" autocomplete="new-password" enterkeyhint="next" aria-describedby="new-password-hint" required minlength="6">
+                </div>
+                <div class="form-group">
+                    <label for="confirm-password">Confirm new password</label>
+                    <input type="password" id="confirm-password" name="confirm_password" autocomplete="new-password" enterkeyhint="done" required minlength="6">
+                    <button type="button" class="btn-text" data-toggle-passwords aria-pressed="false">Show passwords</button>
+                </div>
+                <button type="submit" class="btn btn-primary">Change password</button>
+                <p id="change-password-error" class="error-message" role="alert"></p>
+            </form>
+        </div>
+    </main>
+
+    <!-- Dashboard -->
+    <div id="dashboard" class="page hidden">
+        <a href="#main-content" id="skip-link" class="skip-link">Skip to content</a>
+        <header class="navbar">
+            <div class="nav-brand">
+                <img src="/static/icons/source.svg" alt="" width="24" height="24">
+                <span class="nav-brand-label">OVH DynDNS Client</span>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li>
+                        <a href="#status" data-section="status" class="nav-link">
+                            <svg class="icon icon-sm" aria-hidden="true"><use href="/static/icons.svg#i-activity"/></svg>
+                            <span class="nav-link-label">Status</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#hosts" data-section="hosts" class="nav-link">
+                            <svg class="icon icon-sm" aria-hidden="true"><use href="/static/icons.svg#i-server"/></svg>
+                            <span class="nav-link-label">Hosts</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#history" data-section="history" class="nav-link">
+                            <svg class="icon icon-sm" aria-hidden="true"><use href="/static/icons.svg#i-clock"/></svg>
+                            <span class="nav-link-label">History</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#settings" data-section="settings" class="nav-link">
+                            <svg class="icon icon-sm" aria-hidden="true"><use href="/static/icons.svg#i-settings"/></svg>
+                            <span class="nav-link-label">Settings</span>
+                        </a>
+                    </li>
+                    <li>
+                        <button type="button" id="logout-link" class="nav-link">
+                            <svg class="icon icon-sm" aria-hidden="true"><use href="/static/icons.svg#i-log-out"/></svg>
+                            <span class="nav-link-label">Log out</span>
+                        </button>
+                    </li>
+                </ul>
             </nav>
+        </header>
 
-            <main class="main-content">
-                <!-- Status Section -->
-                <section id="status-section" class="section">
-                    <h2>Status</h2>
-                    <div class="status-cards">
-                        <div class="card">
-                            <h3>
-                                <svg class="icon icon-sm"><use href="/static/icons.svg#i-globe"/></svg>
-                                Current IP
-                            </h3>
-                            <p id="current-ip" class="big-text">-</p>
-                        </div>
-                        <div class="card">
-                            <h3>Last Check</h3>
-                            <p id="last-check" class="big-text">-</p>
-                        </div>
-                        <div class="card">
-                            <h3>Next Scheduled Check</h3>
-                            <p id="next-check" class="big-text">-</p>
-                        </div>
-                    </div>
-                    <div class="actions">
-                        <button id="trigger-update" class="btn btn-primary">
-                            <svg class="icon icon-sm"><use href="/static/icons.svg#i-refresh-cw"/></svg>
-                            Trigger Update Now
-                        </button>
-                    </div>
-                    <div id="status-message" class="message hidden"></div>
-                    <h3>Host Status</h3>
-                    <table class="table" id="host-status-table">
-                        <thead>
-                            <tr>
-                                <th>Hostname</th>
-                                <th>Last Update</th>
-                                <th>Status</th>
-                                <th class="col-secondary">Error</th>
-                                <th class="col-actions">Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody></tbody>
-                    </table>
-                </section>
+        <main id="main-content" class="main-content">
+            <!-- Results of actions and load errors, for every section -->
+            <p id="status-message" class="message" role="status"></p>
 
-                <!-- Hosts Section -->
-                <section id="hosts-section" class="section hidden">
-                    <h2>Hosts</h2>
-                    <div class="actions">
-                        <button id="add-host-btn" class="btn btn-primary">
-                            <svg class="icon icon-sm"><use href="/static/icons.svg#i-plus"/></svg>
-                            Add Host
-                        </button>
+            <!-- Status section -->
+            <section id="status-section" class="section">
+                <h1 tabindex="-1">Status</h1>
+                <dl class="status-cards">
+                    <div class="card">
+                        <dt>
+                            <svg class="icon icon-sm" aria-hidden="true"><use href="/static/icons.svg#i-globe"/></svg>
+                            Current IP
+                        </dt>
+                        <dd id="current-ip">-</dd>
                     </div>
-                    <table class="table" id="hosts-table">
-                        <thead>
-                            <tr>
-                                <th>Hostname</th>
-                                <th class="col-secondary">Username</th>
-                                <th class="col-secondary">Created At</th>
-                                <th class="col-actions">Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody></tbody>
-                    </table>
-                </section>
-
-                <!-- History Section -->
-                <section id="history-section" class="section hidden">
-                    <h2>History</h2>
-                    <div class="filter-row">
-                        <div class="filter-field">
-                            <label for="history-filter-hostname" class="filter-label">Hostname</label>
-                            <select id="history-filter-hostname" class="filter-select">
-                                <option value="">All hosts</option>
-                            </select>
-                        </div>
+                    <div class="card">
+                        <dt>Last check</dt>
+                        <dd id="last-check">-</dd>
                     </div>
-                    <table class="table" id="history-table">
-                        <thead>
-                            <tr>
-                                <th>Timestamp</th>
-                                <th>Action</th>
-                                <th>Hostname</th>
-                                <th class="col-secondary">IP</th>
-                                <th class="col-secondary">Details</th>
-                            </tr>
-                        </thead>
-                        <tbody></tbody>
-                    </table>
-                    <div class="pagination">
-                        <button id="prev-page" class="btn" disabled>
-                            <svg class="icon icon-sm"><use href="/static/icons.svg#i-chevron-left"/></svg>
-                            Previous
-                        </button>
-                        <span id="page-info">Page 1</span>
-                        <button id="next-page" class="btn">
-                            Next
-                            <svg class="icon icon-sm"><use href="/static/icons.svg#i-chevron-right"/></svg>
-                        </button>
+                    <div class="card">
+                        <dt>Next scheduled check</dt>
+                        <dd id="next-check">-</dd>
                     </div>
-                </section>
-
-                <!-- Settings Section -->
-                <section id="settings-section" class="section hidden">
-                    <h2>Settings</h2>
-                    <form id="settings-form" class="settings-form">
-                        <div class="settings-grid">
-                            <div class="form-group">
-                                <label for="update-interval">Update Interval (seconds)</label>
-                                <input type="number" id="update-interval" name="update_interval" min="60" max="86400" required>
-                                <small>How often to check for IP changes (60-86400 seconds)</small>
-                            </div>
-                        </div>
-                        <div class="form-actions">
-                            <button type="submit" class="btn btn-primary">Save Settings</button>
-                        </div>
-                        <div id="settings-message" class="success-message"></div>
-                    </form>
-                    <p id="app-version" class="app-version">dev</p>
-                </section>
-            </main>
-        </div>
-
-        <!-- Host Modal -->
-        <div id="host-modal" class="modal hidden">
-            <div class="modal-content">
-                <span class="close-modal" aria-label="Close">
-                    <svg class="icon"><use href="/static/icons.svg#i-x"/></svg>
-                </span>
-                <h2 id="modal-title">Add Host</h2>
-                <form id="host-form">
-                    <input type="hidden" id="host-id">
-                    <div class="form-group">
-                        <label for="host-hostname">Hostname</label>
-                        <input type="text" id="host-hostname" name="hostname" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="host-username">Username</label>
-                        <input type="text" id="host-username" name="username" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="host-password">Password</label>
-                        <input type="password" id="host-password" name="password">
-                        <small id="password-hint">Leave empty to keep current password (edit only)</small>
-                    </div>
-                    <button type="submit" class="btn btn-primary">Save</button>
-                    <div id="host-error" class="error-message"></div>
-                </form>
-            </div>
-        </div>
-
-        <!-- Generic row-details modal (used by all tables on small screens) -->
-        <div id="details-modal" class="modal hidden">
-            <div class="modal-content">
-                <span class="close-modal" aria-label="Close">
-                    <svg class="icon"><use href="/static/icons.svg#i-x"/></svg>
-                </span>
-                <h2 id="details-modal-title">Details</h2>
-                <dl id="details-modal-body" class="details-list"></dl>
-            </div>
-        </div>
-
-        <!-- Delete Confirmation Modal -->
-        <div id="delete-modal" class="modal hidden">
-            <div class="modal-content">
-                <h2>Confirm Delete</h2>
-                <p>Are you sure you want to delete host <strong id="delete-hostname"></strong>?</p>
-                <div class="modal-actions">
-                    <button id="confirm-delete" class="btn btn-danger">Delete</button>
-                    <button id="cancel-delete" class="btn">Cancel</button>
+                </dl>
+                <div class="actions">
+                    <button type="button" id="trigger-update" class="btn btn-primary">
+                        <svg class="icon icon-sm" aria-hidden="true"><use href="/static/icons.svg#i-refresh-cw"/></svg>
+                        Update now
+                    </button>
                 </div>
-            </div>
-        </div>
+                <h2 id="host-status-heading">Host status</h2>
+                <table class="table" id="host-status-table" aria-labelledby="host-status-heading">
+                    <thead>
+                        <tr>
+                            <th scope="col">Hostname</th>
+                            <th scope="col">Last update</th>
+                            <th scope="col">Status</th>
+                            <th scope="col" class="col-secondary">Error</th>
+                            <th scope="col" class="col-actions">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+                <p class="empty-text hidden">No hosts yet. Add one in <a href="#hosts">Hosts</a> to keep its DNS record up to date.</p>
+            </section>
+
+            <!-- Hosts section -->
+            <section id="hosts-section" class="section hidden">
+                <h1 id="hosts-heading" tabindex="-1">Hosts</h1>
+                <div class="actions">
+                    <button type="button" id="add-host-btn" class="btn btn-primary">
+                        <svg class="icon icon-sm" aria-hidden="true"><use href="/static/icons.svg#i-plus"/></svg>
+                        Add host
+                    </button>
+                </div>
+                <table class="table" id="hosts-table" aria-labelledby="hosts-heading">
+                    <thead>
+                        <tr>
+                            <th scope="col">Hostname</th>
+                            <th scope="col" class="col-secondary">Username</th>
+                            <th scope="col" class="col-secondary">Created at</th>
+                            <th scope="col" class="col-actions">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+                <p class="empty-text hidden">No hosts yet. Add one with the credentials of its DynHost entry in OVH.</p>
+            </section>
+
+            <!-- History section -->
+            <section id="history-section" class="section hidden">
+                <h1 id="history-heading" tabindex="-1">History</h1>
+                <search class="filter-row">
+                    <div class="form-group">
+                        <label for="history-filter-hostname">Hostname</label>
+                        <select id="history-filter-hostname">
+                            <option value="">All hosts</option>
+                        </select>
+                    </div>
+                </search>
+                <table class="table" id="history-table" aria-labelledby="history-heading">
+                    <thead>
+                        <tr>
+                            <th scope="col">Timestamp</th>
+                            <th scope="col">Action</th>
+                            <th scope="col">Hostname</th>
+                            <th scope="col" class="col-secondary">IP</th>
+                            <th scope="col" class="col-secondary">Details</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+                <p class="empty-text hidden">Nothing recorded yet. IP changes and host updates will appear here.</p>
+                <div class="pagination">
+                    <button type="button" id="prev-page" class="btn" aria-disabled="true">
+                        <svg class="icon icon-sm" aria-hidden="true"><use href="/static/icons.svg#i-chevron-left"/></svg>
+                        Previous
+                    </button>
+                    <span id="page-info" role="status">Page 1</span>
+                    <button type="button" id="next-page" class="btn" aria-disabled="true">
+                        Next
+                        <svg class="icon icon-sm" aria-hidden="true"><use href="/static/icons.svg#i-chevron-right"/></svg>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Settings section -->
+            <section id="settings-section" class="section hidden">
+                <h1 tabindex="-1">Settings</h1>
+                <form id="settings-form" class="settings-form" method="post">
+                    <div class="form-group">
+                        <label for="update-interval">Update interval (seconds)</label>
+                        <small id="update-interval-hint">How often to check for IP changes, from 60 to 86400 seconds</small>
+                        <input type="number" id="update-interval" name="update_interval" autocomplete="off" min="60" max="86400" aria-describedby="update-interval-hint" required>
+                    </div>
+                    <div class="actions">
+                        <button type="submit" class="btn btn-primary">Save settings</button>
+                    </div>
+                    <p id="settings-message" class="success-message" role="status"></p>
+                </form>
+                <p id="app-version" class="app-version">dev</p>
+            </section>
+        </main>
     </div>
 
-    <script src="/static/js/app.js"></script>
+    <!-- Host dialog (add and edit) -->
+    <dialog id="host-modal" class="modal" aria-labelledby="modal-title">
+        <h1 id="modal-title">Add host</h1>
+        <form id="host-form" method="post">
+            <input type="hidden" id="host-id">
+            <div class="form-group">
+                <label for="host-hostname">Hostname</label>
+                <input type="text" id="host-hostname" name="hostname" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="url" enterkeyhint="next" autofocus required>
+            </div>
+            <div class="form-group">
+                <label for="host-username">DynHost username</label>
+                <input type="text" id="host-username" name="username" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" required>
+            </div>
+            <div class="form-group">
+                <label for="host-password">DynHost password</label>
+                <small id="password-hint">Leave empty to keep the current password</small>
+                <input type="password" id="host-password" name="password" autocomplete="new-password" enterkeyhint="done" aria-describedby="password-hint">
+                <button type="button" class="btn-text" data-toggle-passwords aria-pressed="false">Show password</button>
+            </div>
+            <p id="host-error" class="error-message" role="alert"></p>
+            <div class="modal-actions">
+                <button type="submit" class="btn btn-primary">Save host</button>
+                <button type="submit" form="host-dismiss" class="btn">Cancel</button>
+            </div>
+        </form>
+        <form method="dialog" id="host-dismiss">
+            <button type="submit" class="close-modal" aria-label="Close">
+                <svg class="icon" aria-hidden="true"><use href="/static/icons.svg#i-x"/></svg>
+            </button>
+        </form>
+    </dialog>
+
+    <!-- Row details dialog (shared by all tables) -->
+    <dialog id="details-modal" class="modal" closedby="any" aria-labelledby="details-modal-title">
+        <h1 id="details-modal-title">Details</h1>
+        <dl id="details-modal-body" class="details-list"></dl>
+        <form method="dialog">
+            <button type="submit" class="close-modal" aria-label="Close">
+                <svg class="icon" aria-hidden="true"><use href="/static/icons.svg#i-x"/></svg>
+            </button>
+        </form>
+    </dialog>
+
+    <!-- Delete confirmation dialog -->
+    <dialog id="delete-modal" class="modal" aria-labelledby="delete-modal-title" aria-describedby="delete-modal-text">
+        <h1 id="delete-modal-title">Delete host</h1>
+        <p id="delete-modal-text">Stop updating <strong id="delete-hostname"></strong> and remove its credentials from this app? The DNS record in OVH is not deleted.</p>
+        <p id="delete-error" class="error-message" role="alert"></p>
+        <form method="dialog" class="modal-actions">
+            <button type="button" id="confirm-delete" class="btn btn-danger">Delete host</button>
+            <button type="submit" id="cancel-delete" class="btn" autofocus>Cancel</button>
+        </form>
+    </dialog>
+
+    <!-- Table rows, cloned and filled by app.js -->
+    <template id="status-row">
+        <tr class="tr-clickable">
+            <th scope="row"><button type="button" class="btn-row" data-action="details" data-field="hostname"></button></th>
+            <td><time data-field="updated"></time></td>
+            <td data-field="status"></td>
+            <td class="col-secondary" data-field="error"></td>
+            <td class="col-actions">
+                <button type="button" class="btn-icon btn-icon-done" data-action="force-update" data-label="Force update of">
+                    <svg class="icon icon-sm" aria-hidden="true"><use href="/static/icons.svg#i-refresh-cw"/></svg>
+                </button>
+            </td>
+        </tr>
+    </template>
+    <template id="host-row">
+        <tr class="tr-clickable">
+            <th scope="row"><button type="button" class="btn-row" data-action="details" data-field="hostname"></button></th>
+            <td class="col-secondary" data-field="username"></td>
+            <td class="col-secondary"><time data-field="created"></time></td>
+            <td class="col-actions">
+                <span class="row-actions">
+                    <button type="button" class="btn-icon" data-action="edit" data-label="Edit">
+                        <svg class="icon icon-sm" aria-hidden="true"><use href="/static/icons.svg#i-pencil"/></svg>
+                    </button>
+                    <button type="button" class="btn-icon btn-icon-delete" data-action="delete" data-label="Delete">
+                        <svg class="icon icon-sm" aria-hidden="true"><use href="/static/icons.svg#i-trash-2"/></svg>
+                    </button>
+                </span>
+            </td>
+        </tr>
+    </template>
+    <template id="history-row">
+        <tr class="tr-clickable">
+            <th scope="row"><button type="button" class="btn-row" data-action="details"><time data-field="timestamp"></time></button></th>
+            <td data-field="action"></td>
+            <td data-field="hostname"></td>
+            <td class="col-secondary" data-field="ip"></td>
+            <td class="col-secondary" data-field="details"></td>
+        </tr>
+    </template>
+    <template id="status-badge">
+        <span class="status">
+            <svg class="icon icon-sm" aria-hidden="true"><use/></svg>
+            <span class="status-label"></span>
+        </span>
+    </template>
 </body>
 </html>

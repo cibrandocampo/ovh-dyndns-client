@@ -14,7 +14,7 @@ services:
     volumes:
       - ovh-dyndns-data:/app/data
     healthcheck:
-      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:\${API_PORT:-8000}/health"]
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://127.0.0.1:\${API_PORT:-8000}/health"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -51,25 +51,35 @@ docker compose up -d
       type="button"
       class="absolute top-4 right-4 cursor-pointer rounded-md border border-slate-700 bg-slate-800/80 px-3 py-1 text-xs font-medium text-slate-300 hover:bg-slate-700 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand"
     >Copy</button>
-    <pre class="overflow-x-auto text-sm leading-relaxed text-slate-200"><code id="install-snippet">{snippet}</code></pre>
+    <span id="copy-status" role="status" class="sr-only"></span>
+    <pre tabindex="0" role="region" aria-label="Install commands" class="overflow-x-auto text-sm leading-relaxed text-slate-200"><code id="install-snippet">{snippet}</code></pre>
   </div>
   <p class="mt-6 text-center text-sm text-slate-400">
     Full configuration reference:
-    <a class="text-brand hover:underline" href="https://github.com/cibrandocampo/ovh-dyndns-client/blob/main/docs/CONFIGURATION.md">docs/CONFIGURATION.md</a>
+    <a class="text-brand underline underline-offset-4" href="https://github.com/cibrandocampo/ovh-dyndns-client/blob/main/docs/CONFIGURATION.md">docs/CONFIGURATION.md</a>
   </p>
   <script is:inline>
     (function () {
       var btn = document.getElementById('copy-install-snippet')
       var pre = document.getElementById('install-snippet')
-      if (!btn || !pre) return
+      var status = document.getElementById('copy-status')
+      if (!btn || !pre || !status) return
+      var timer
+      function report(label, message) {
+        btn.textContent = label
+        status.textContent = message
+        clearTimeout(timer)
+        timer = setTimeout(function () { btn.textContent = 'Copy'; status.textContent = '' }, 4000)
+      }
+      function failed() {
+        report('Copy failed', 'Could not copy. Select the commands and copy them by hand.')
+      }
       btn.addEventListener('click', function () {
         var text = pre.textContent || ''
-        if (!navigator.clipboard) return
+        if (!navigator.clipboard) return failed()
         navigator.clipboard.writeText(text).then(function () {
-          var previous = btn.textContent
-          btn.textContent = 'Copied ✓'
-          setTimeout(function () { btn.textContent = previous || 'Copy' }, 2000)
-        })
+          report('Copied', 'Install commands copied')
+        }, failed)
       })
     })()
   </script>
