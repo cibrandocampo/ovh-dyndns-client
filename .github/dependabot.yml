@@ -1,18 +1,23 @@
-# Only updates without weight: minor and patch, monthly and grouped.
+# Only updates without weight: minor and patch, monthly and all in one PR: every entry
+# joins the multi-ecosystem group `monthly`, so CI checks the updates together.
 #   - Majors are never proposed. They are tested and adopted by hand.
 #   - In a 0.x package a minor can break things, so it only gets patches.
 #   - Runtimes (Python, Node) and GitHub Actions are not listed here, so
 #     nothing proposes changing them.
 version: 2
+
+multi-ecosystem-groups:
+  monthly:
+    schedule:
+      interval: monthly
+    assignees: ['cibrandocampo']
+
 updates:
   # requirements.txt is compiled from requirements.in with hashes.
   - package-ecosystem: pip
     directory: /
-    schedule:
-      interval: monthly
-    groups:
-      minor-and-patch:
-        update-types: [minor, patch]
+    patterns: ['*']
+    multi-ecosystem-group: monthly
     ignore:
       - dependency-name: '*'
         update-types: ['version-update:semver-major']
@@ -29,11 +34,8 @@ updates:
   # limits apply.
   - package-ecosystem: pip
     directory: /dev
-    schedule:
-      interval: monthly
-    groups:
-      minor-and-patch:
-        update-types: [minor, patch]
+    patterns: ['*']
+    multi-ecosystem-group: monthly
     ignore:
       - dependency-name: '*'
         update-types: ['version-update:semver-major']
@@ -50,11 +52,8 @@ updates:
 
   - package-ecosystem: npm
     directory: /site
-    schedule:
-      interval: monthly
-    groups:
-      minor-and-patch:
-        update-types: [minor, patch]
+    patterns: ['*']
+    multi-ecosystem-group: monthly
     ignore:
       - dependency-name: '*'
         update-types: ['version-update:semver-major']

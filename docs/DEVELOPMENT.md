@@ -83,7 +83,7 @@ To add or bump a package, edit the `.in` file and regenerate both lockfiles:
 make lock
 ```
 
-Dependabot (`.github/dependabot.yml`) opens a grouped PR every month with minor and patch updates for the Python lockfiles and the landing site. Majors are never proposed, and 0.x packages (FastAPI, uvicorn, python-multipart, slowapi, ruff) only get patches: those are tested and adopted by hand. Runtimes (Python, Node, the Playwright image) are also bumped by hand. A non-blocking `audit` job in CI runs `pip-audit` and `npm audit` on every push and PR.
+Dependabot (`.github/dependabot.yml`) opens a single PR every month with minor and patch updates for the Python lockfiles and the landing site. Majors are never proposed, and 0.x packages (FastAPI, uvicorn, python-multipart, slowapi, ruff) only get patches: those are tested and adopted by hand. Runtimes (Python, Node, the Playwright image) are also bumped by hand. A non-blocking `audit` job in CI runs `pip-audit` and `npm audit` on every push and PR.
 
 ## E2E tests (Playwright)
 
