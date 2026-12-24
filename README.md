@@ -1,23 +1,37 @@
 # DynDNS Client for OVH
 
 <p align="center">
-  <a href="https://github.com/cibrandocampo/ovh-dyndns-client"><img src="https://img.shields.io/badge/GitHub-Repository-blue?logo=github" alt="GitHub"/></a>
-  <a href="https://github.com/cibrandocampo/ovh-dyndns-client/releases"><img src="https://img.shields.io/github/v/release/cibrandocampo/ovh-dyndns-client" alt="GitHub release"/></a>
-  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/python-3.14-blue?logo=python" alt="Python"/></a>
-  <a href="https://hub.docker.com/r/cibrandocampo/ovh-dyndns-client"><img src="https://img.shields.io/docker/pulls/cibrandocampo/ovh-dyndns-client?label=Docker%20Hub&amp;logo=docker" alt="Docker Hub pulls"/></a>
+  <a href="https://hub.docker.com/r/cibrandocampo/ovh-dyndns-client"><img src="https://img.shields.io/docker/pulls/cibrandocampo/ovh-dyndns-client?logo=docker&label=Docker%20Hub&color=blue" alt="Docker Hub pulls"/></a>
+  <a href="https://github.com/cibrandocampo/ovh-dyndns-client"><img src="https://img.shields.io/badge/Source-GitHub-181717?logo=github&logoColor=white" alt="Source on GitHub"/></a>
+  <a href="https://github.com/cibrandocampo/ovh-dyndns-client/releases"><img src="https://img.shields.io/github/v/release/cibrandocampo/ovh-dyndns-client?label=Last%20release" alt="Last release"/></a>
   <a href="https://codecov.io/gh/cibrandocampo/ovh-dyndns-client"><img src="https://codecov.io/gh/cibrandocampo/ovh-dyndns-client/graph/badge.svg" alt="codecov"/></a>
   <a href="https://github.com/cibrandocampo/ovh-dyndns-client/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License MIT"/></a>
 </p>
 
-*Your IP changes. Your domains shouldn't.* Point your OVH domains to a dynamic IP and forget about it — one container, no external dependencies, your server, your rules.
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white" alt="Python 3.14"/>
+  <img src="https://img.shields.io/badge/FastAPI-0.165-009688?logo=fastapi&logoColor=white" alt="FastAPI 0.165"/>
+  <img src="https://img.shields.io/badge/SQLite-3-003B57?logo=sqlite&logoColor=white" alt="SQLite 3"/>
+  <img src="https://img.shields.io/badge/Docker-amd64%20%7C%20arm64%20%7C%20arm%2Fv7-2496ED?logo=docker&logoColor=white" alt="Docker images for amd64, arm64 and arm/v7"/>
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/cibrandocampo/ovh-dyndns-client/main/src/static/icons/pwa-512x512.png" width="96" alt="OVH DynDNS Client icon"/>
+  <br/><br/>
+  <i>Your IP changes. Your domains shouldn't.</i>
+  <br/>
+  Point your OVH domains to a dynamic IP and forget about it. One container, no external dependencies. Your server, your rules.
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/cibrandocampo/ovh-dyndns-client/main/docs/dashboard-status.png" width="720" alt="Dashboard status page with the current IP, the next check and the result of each host's last update"/>
+</p>
 
 <p align="center">
   <a href="https://ovh-dyndns.cibran.es/"><strong>See the project site →</strong></a>
   <br/>
-  <sub>Product tour, features, screenshots and self-host walkthrough</sub>
+  <sub>Product tour, features and screenshots. This README is the technical side.</sub>
 </p>
-
-![Dashboard Status](https://raw.githubusercontent.com/cibrandocampo/ovh-dyndns-client/main/docs/dashboard-status.png)
 
 ---
 
@@ -35,7 +49,7 @@
 > password change is now server-enforced, and `/api/auth/*` is
 > rate-limited per IP.
 >
-> → **[Full upgrade guide](docs/CONFIGURATION.md#migrating-from-a-previous-release)**
+> → **[Full upgrade guide](https://github.com/cibrandocampo/ovh-dyndns-client/blob/main/docs/CONFIGURATION.md#migrating-from-a-previous-release)**
 
 ---
 
@@ -232,6 +246,6 @@ Claude writes most of the code, tests and documentation; the maintainer sets the
 
 ## License
 
-Released under the [MIT License](LICENSE) © 2022 Cibrán Docampo Piñeiro.
+Released under the [MIT License](https://github.com/cibrandocampo/ovh-dyndns-client/blob/main/LICENSE) © 2022 Cibrán Docampo Piñeiro.
 
 You are free to **use**, **modify**, **distribute**, and **self-host** this software — personally or commercially — as long as the original copyright notice is preserved. No warranty is provided.
