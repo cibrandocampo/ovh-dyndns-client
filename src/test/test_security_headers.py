@@ -49,6 +49,21 @@ class TestSecurityHeaders(unittest.TestCase):
                 self.assertEqual(headers["X-Content-Type-Options"], "nosniff")
                 self.assertEqual(headers["Referrer-Policy"], "no-referrer")
 
+    def test_dashboard_cannot_parse_strings_as_html(self):
+        csp = self._csp("/")
+        self.assertEqual(csp["require-trusted-types-for"], ["'script'"])
+        self.assertEqual(csp["trusted-types"], ["'none'"])
+
+    def test_browser_revalidates_the_dashboard_files(self):
+        for path in ("/", "/static/js/app.js", "/static/css/style.css"):
+            with self.subTest(path=path):
+                self.assertEqual(self.client.get(path).headers["Cache-Control"], "no-cache")
+
+    def test_every_response_is_isolated_from_other_origins(self):
+        headers = self.client.get("/").headers
+        self.assertEqual(headers["Cross-Origin-Opener-Policy"], "same-origin")
+        self.assertEqual(headers["Cross-Origin-Resource-Policy"], "same-origin")
+
     def test_api_docs_keep_working_without_the_strict_csp(self):
         """Swagger UI loads its assets from a CDN and uses an inline script."""
         with patch.dict(os.environ, {"ENABLE_API_DOCS": "1"}):

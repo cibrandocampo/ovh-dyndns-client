@@ -40,19 +40,21 @@ const features = [
 ]
 ---
 <Base>
-  <Hero />
-  <HowItWorks />
+  <main>
+    <Hero />
+    <HowItWorks />
 
-  <section id="features" class="mx-auto max-w-6xl px-6 py-16 sm:py-24 border-t border-slate-800">
-    <div class="text-center mb-12">
-      <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight">Built right, runs anywhere</h2>
-      <p class="mt-4 text-slate-400 max-w-2xl mx-auto">No managed SaaS. No vendor lock-in. Your Docker, your DNS.</p>
-    </div>
-    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-      {features.map((f) => <FeatureCard icon={f.icon} title={f.title} body={f.body} />)}
-    </div>
-  </section>
+    <section id="features" class="mx-auto max-w-6xl px-6 py-16 sm:py-24 border-t border-slate-800">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight">Built right, runs anywhere</h2>
+        <p class="mt-4 text-slate-400 max-w-2xl mx-auto">No managed SaaS. No vendor lock-in. Your Docker, your DNS.</p>
+      </div>
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {features.map((f) => <FeatureCard icon={f.icon} title={f.title} body={f.body} />)}
+      </div>
+    </section>
 
-  <SelfHost />
+    <SelfHost />
+  </main>
   <Footer />
 </Base>

@@ -15,9 +15,11 @@
 
 - **Decision**: JWTs carry a `pwd` claim (short SHA-256 of the user's bcrypt hash), checked on every request. **Why**: revoke all tokens on password change without a DB schema change (the project has no migration tool, only `create_all`). bcrypt re-salts on every change, so even re-setting the same password revokes old tokens. **Date**: 2026-11.
 
-- **Decision**: every response except Swagger UI/ReDoc carries a strict `Content-Security-Policy` (`'self'` only, see `src/api/main.py`). **Why**: limits the damage of any future XSS, since the JWT lives in `localStorage`. **How to apply**: the dashboard must not use inline `<script>`, `<style>`, `style="..."` or `onclick`-style attributes; row buttons use `data-action` handled by a delegated listener in `app.js`. `e2e/tests/csp.spec.js` fails on any violation. **Date**: 2026-11.
+- **Decision**: every response except Swagger UI/ReDoc carries a strict `Content-Security-Policy` (`'self'` only, see `src/api/main.py`). **Why**: limits the damage of any future XSS, since the JWT lives in `localStorage`. **How to apply**: the dashboard must not use inline `<script>`, `<style>`, `style="..."` or `onclick`-style attributes, nor `innerHTML` (the CSP also requires Trusted Types and allows no policy: rows are cloned from `<template>`s); row buttons use `data-action` handled by a delegated listener in `app.js`. `e2e/tests/csp.spec.js` fails on any violation. **Date**: 2026-11.
 
-- **Decision**: Swagger UI, ReDoc and `/openapi.json` are only served with `ENABLE_API_DOCS=1` (set in the dev compose). **Why**: they need no login, and they are the only pages exempt from the strict CSP. **How to apply**: tests that hit them must set the variable before `create_app()`; tests of the default must clear it, since the dev container sets it. **Date**: 2026-12.
+- **Decision**: Swagger UI, ReDoc and `/openapi.json` are only served with `ENABLE_API_DOCS=1` (set in the dev compose). **Why**: they need no login, and they are the only pages exempt from the strict CSP. **How to apply**: never enable them in production, only in dev or pre; tests that hit them must set the variable before `create_app()`; tests of the default must clear it, since the dev container sets it. **Date**: 2026-12.
+
+- **Decision**: the production image runs with `PYTHONOPTIMIZE=2` and precompiled bytecode. **Why**: saves about 5 MB of RSS (99 to 94 MB, December 2026). Without the precompiled `.pyc` files it uses more memory than before, because each start compiles everything. `PYTHONNODEBUGRANGES` was measured and saves nothing. **Date**: 2026-12.
 
 ## Gotchas
 

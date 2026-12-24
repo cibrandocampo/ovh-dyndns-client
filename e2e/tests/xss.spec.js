@@ -27,7 +27,7 @@ test.describe('Hostnames are never executed as code', () => {
     })
 
     await openDashboard(page)
-    await page.locator('#host-status-table [aria-label="Force update"]').click()
+    await page.locator('#host-status-table [data-action="force-update"]').click()
     await expect(page.locator('#status-message')).toBeVisible()
 
     expect(await page.evaluate(() => window.__xss)).toBeUndefined()
@@ -39,7 +39,7 @@ test.describe('Hostnames are never executed as code', () => {
 
     await openDashboard(page)
     await goToSection(page, 'hosts')
-    await page.locator('#hosts-table [aria-label="Delete host"]').click()
+    await page.locator('#hosts-table [data-action="delete"]').click()
 
     await expect(page.locator('#delete-hostname')).toHaveText(EVIL_HOSTNAME)
     expect(await page.evaluate(() => window.__xss)).toBeUndefined()

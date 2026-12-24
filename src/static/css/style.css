@@ -1,46 +1,39 @@
 :root {
+    color-scheme: light dark;
+
     /* Brand */
     --c-brand: #fcd34d;
     --c-brand-text: #78350f;
 
     /* Neutral / primary slate */
-    --c-primary: #454961;
-    --c-primary-hover: #5a5f7d;
-    --c-bg: #fafafa;
-    --c-surface: #ffffff;
-    --c-ink: #0a0a0a;
-    --c-text: #454961;
-    --c-text-2: #6c7188;
-    --c-text-3: #a1a1aa;
-    --c-muted: #d4d4d8;
-    --c-border: #e4e4e7;
-    --c-border-inner: #f4f4f5;
-    --c-ring: rgba(69, 73, 97, 0.18);
+    --c-primary: light-dark(#454961, #b9bedb);
+    --c-primary-hover: light-dark(#5a5f7d, #d3d6ea);
+    --c-on-primary: light-dark(#ffffff, #16171f);
+    --c-bg: light-dark(#fafafa, #14151c);
+    --c-surface: light-dark(#ffffff, #1e2029);
+    --c-ink: light-dark(#0a0a0a, #f4f4f7);
+    --c-text: light-dark(#454961, #d5d7e3);
+    --c-text-2: light-dark(#5f647a, #a5a9bd);
+    --c-border: light-dark(#e4e4e7, #363946);
+    --c-border-inner: light-dark(#f4f4f5, #2a2d38);
+    --c-border-control: light-dark(#85899c, #7b8096);
+    --c-backdrop: rgb(0 0 0 / 0.5);
 
     /* Status */
-    --c-success: #22c55e;
-    --c-warning: #ca8a04;
-    --c-danger: #ef4444;
+    --c-success: light-dark(#15803d, #6fdc95);
+    --c-warning: light-dark(#925a05, #f2c94c);
+    --c-danger: light-dark(#b91c1c, #fca5a5);
+    --c-danger-hover: light-dark(#991b1b, #fecaca);
 
-    /* Accent (indigo) — external links to OVH */
-    --c-shared: #4a56a1;
-    --c-shared-light: #c5c9e3;
-
-    /* Delete */
-    --c-delete: #fca5a5;
-    --c-delete-hover: #f87171;
+    /* Accent (indigo): external links to OVH */
+    --c-shared: light-dark(#4a56a1, #b3bcf5);
 
     /* Shape */
-    --radius-sm: 4px;
     --radius: 6px;
     --radius-lg: 8px;
-    --radius-xl: 10px;
     --radius-xxl: 12px;
-    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.2);
-    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
-    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
-    --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.15);
-    --shadow-focus: 0 0 0 2px var(--c-ring);
+    --shadow-sm: 0 2px 8px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 20px 60px rgb(0 0 0 / 0.15);
     --transition: 150ms ease;
 }
 
@@ -51,32 +44,70 @@
 }
 
 body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     background-color: var(--c-bg);
     color: var(--c-text);
     line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select {
+    font: inherit;
+    color: inherit;
+}
+
+a {
+    color: var(--c-primary);
+}
+
+:focus-visible {
+    outline: 2px solid var(--c-primary);
+    outline-offset: 2px;
+}
+
+/* Headings only take the focus from a script, to announce the new page. */
+h1:focus-visible {
+    outline: none;
 }
 
 .hidden {
     display: none !important;
 }
 
-/* Login Page */
+.skip-link {
+    position: absolute;
+    inset-block-start: 0.5rem;
+    inset-inline-start: 0.5rem;
+    z-index: 1;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius);
+    background: var(--c-surface);
+}
+
+.skip-link:not(:focus) {
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+/* Login page */
 .login-logo {
     display: block;
-    width: 72px;
-    height: 72px;
     border-radius: var(--radius-xxl);
     margin: 0 auto 1rem;
 }
 
 .login-container {
     width: calc(100% - 2rem);
-    max-width: 400px;
-    margin: 100px auto;
+    max-width: 25rem;
+    margin: clamp(1rem, 12vh, 6rem) auto;
     padding: 2rem;
     background: var(--c-surface);
+    border: 1px solid var(--c-border);
     border-radius: var(--radius-xxl);
     box-shadow: var(--shadow-lg);
 }
@@ -90,11 +121,15 @@ body {
     letter-spacing: -0.02em;
 }
 
+.login-container .btn-primary {
+    width: 100%;
+}
+
 .info-text {
     text-align: center;
     margin-bottom: 1rem;
     color: var(--c-warning);
-    font-size: 0.8rem;
+    font-size: 0.875rem;
 }
 
 /* Forms */
@@ -104,53 +139,59 @@ body {
 
 .form-group label {
     display: block;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.25rem;
     font-weight: 500;
-    font-size: 0.75rem;
-    color: var(--c-text);
+    font-size: 0.875rem;
 }
 
+/* 1rem text: iOS zooms the page when a focused field is smaller. */
 .form-group input,
 .form-group select {
     width: 100%;
-    padding: 0.65rem 0.75rem;
-    border: 1px solid var(--c-border);
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--c-border-control);
     border-radius: var(--radius);
-    font-size: 0.875rem;
+    font-size: 1rem;
     background: var(--c-surface);
-    color: var(--c-text);
-    transition: border-color var(--transition), box-shadow var(--transition);
 }
 
-.form-group input:focus,
-.form-group select:focus {
-    outline: none;
-    border-color: var(--c-text-3);
-    box-shadow: var(--shadow-focus);
+.form-group input:user-invalid {
+    border-color: var(--c-danger);
 }
 
 .form-group small {
     display: block;
-    margin-top: 0.25rem;
-    color: var(--c-text-3);
-    font-size: 0.8rem;
+    margin-bottom: 0.25rem;
+    color: var(--c-text-2);
+    font-size: 0.8125rem;
 }
 
 /* Buttons */
 .btn {
-    padding: 0.6rem 1.2rem;
-    border: 1px solid transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    padding: 0.5rem 1.2rem;
+    border: 1px solid var(--c-border-control);
     border-radius: var(--radius);
+    background: var(--c-surface);
     font-size: 0.875rem;
     font-weight: 500;
-    cursor: pointer;
-    transition: all var(--transition);
     line-height: 1.25;
+    cursor: pointer;
+    transition: background-color var(--transition), border-color var(--transition);
+}
+
+.btn:hover {
+    background-color: var(--c-border-inner);
 }
 
 .btn-primary {
     background-color: var(--c-primary);
-    color: var(--c-surface);
+    color: var(--c-on-primary);
     border-color: var(--c-primary);
 }
 
@@ -161,59 +202,73 @@ body {
 
 .btn-danger {
     background-color: var(--c-danger);
-    color: var(--c-surface);
+    color: var(--c-on-primary);
     border-color: var(--c-danger);
 }
 
 .btn-danger:hover {
-    background-color: var(--c-delete-hover);
-    border-color: var(--c-delete-hover);
+    background-color: var(--c-danger-hover);
+    border-color: var(--c-danger-hover);
 }
 
-.btn:disabled {
+[aria-disabled="true"] {
     opacity: 0.5;
     cursor: not-allowed;
 }
 
-/* Messages */
+/* Button that reads as a link (show password) */
+.btn-text {
+    padding: 0.5rem 0;
+    border: none;
+    background: none;
+    font-size: 0.875rem;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.btn-text[aria-pressed="true"] {
+    font-weight: 600;
+}
+
+/* Messages. The empty elements stay rendered: they are live regions. */
+.error-message,
+.success-message {
+    font-size: 0.875rem;
+    text-align: center;
+}
+
 .error-message {
     color: var(--c-danger);
-    margin-top: 1rem;
-    text-align: center;
-    font-size: 0.8rem;
 }
 
 .success-message {
     color: var(--c-success);
+}
+
+.error-message:not(:empty),
+.success-message:not(:empty) {
     margin-top: 1rem;
-    text-align: center;
-    font-size: 0.8rem;
 }
 
 .message {
-    padding: 0.75rem 1rem;
-    border-radius: var(--radius);
-    margin-bottom: 1rem;
-    text-align: center;
     font-size: 0.875rem;
+    text-align: center;
+}
+
+.message:not(:empty) {
+    padding: 0.75rem 1rem;
+    margin-bottom: 1rem;
+    border: 1px solid currentColor;
+    border-radius: var(--radius);
+    background-color: var(--c-surface);
 }
 
 .message.success {
-    background-color: rgba(34, 197, 94, 0.08);
     color: var(--c-success);
-    border: 1px solid var(--c-success);
 }
 
 .message.error {
-    background-color: rgba(239, 68, 68, 0.08);
     color: var(--c-danger);
-    border: 1px solid var(--c-danger);
-}
-
-.message.info {
-    background-color: rgba(74, 86, 161, 0.08);
-    color: var(--c-shared);
-    border: 1px solid var(--c-shared);
 }
 
 /* Navbar */
@@ -223,13 +278,13 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    box-shadow: var(--shadow-sm);
+    border-bottom: 1px solid var(--c-border);
 }
 
 .nav-brand {
     display: inline-flex;
     align-items: center;
-    font-size: 1rem;
+    gap: 0.5rem;
     font-weight: 700;
     color: var(--c-primary);
     letter-spacing: -0.01em;
@@ -237,61 +292,71 @@ body {
 
 .nav-links {
     display: flex;
-    gap: 1.5rem;
+    gap: 0.5rem;
+    list-style: none;
 }
 
 .nav-link {
-    text-decoration: none;
-    color: var(--c-text);
-    padding: 0.5rem 1rem;
-    border-radius: var(--radius);
-    font-size: 0.875rem;
-    font-weight: 500;
-    transition: background-color var(--transition);
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 0.4rem;
+    min-height: 2.5rem;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: var(--radius);
+    background: none;
+    color: var(--c-text);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--transition);
 }
 
 .nav-link:hover {
     background-color: var(--c-border-inner);
 }
 
-.nav-link.active {
+.nav-link[aria-current="page"] {
     background-color: var(--c-primary);
-    color: var(--c-surface);
+    color: var(--c-on-primary);
 }
 
-/* Main Content */
+/* Main content */
 .main-content {
     padding: 2rem;
-    max-width: 1200px;
+    max-width: 75rem;
     margin: 0 auto;
 }
 
-.section h2 {
+.section h1 {
     margin-bottom: 1.5rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 2px solid var(--c-border);
-    font-size: 1.25rem;
+    font-size: 1.5rem;
     font-weight: 700;
-    color: var(--c-text);
+    line-height: 1.25;
+    color: var(--c-ink);
     letter-spacing: -0.02em;
 }
 
-.section h3 {
+.section h2 {
     margin-bottom: 1rem;
-    font-size: 0.875rem;
+    font-size: 1rem;
     font-weight: 600;
     color: var(--c-ink);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
 }
 
-/* Status Cards */
+.empty-text {
+    padding: 2rem 1rem;
+    border: 1px dashed var(--c-border-control);
+    border-radius: var(--radius-lg);
+    text-align: center;
+}
+
+/* Status cards */
 .status-cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr));
     gap: 1rem;
     margin-bottom: 2rem;
 }
@@ -301,26 +366,23 @@ body {
     padding: 1.5rem;
     border: 1px solid var(--c-border);
     border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-sm);
 }
 
-.card h3 {
-    color: var(--c-text-2);
-    font-size: 0.7rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin-bottom: 0.5rem;
-    display: inline-flex;
+.card dt {
+    display: flex;
     align-items: center;
     gap: 0.4rem;
+    margin-bottom: 0.25rem;
+    color: var(--c-text-2);
+    font-size: 0.875rem;
 }
 
-.big-text {
-    font-size: 1.5rem;
+.card dd {
+    font-size: 1.125rem;
     font-weight: 600;
     color: var(--c-ink);
     font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
 }
 
 /* Tables */
@@ -329,8 +391,8 @@ body {
     background: var(--c-surface);
     border: 1px solid var(--c-border);
     border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-sm);
-    border-collapse: collapse;
+    border-collapse: separate;
+    border-spacing: 0;
     overflow: hidden;
     font-size: 0.875rem;
     font-variant-numeric: tabular-nums;
@@ -338,81 +400,100 @@ body {
 
 .table th,
 .table td {
-    padding: 0.875rem 1rem;
-    text-align: left;
-    border-bottom: 1px solid var(--c-border-inner);
+    padding: 0.75rem 1rem;
+    text-align: start;
 }
 
-.table th {
+/* Only the free-form values may break inside a word on narrow screens */
+.table :is([data-field="hostname"], [data-field="username"], [data-field="error"], [data-field="details"]) {
+    overflow-wrap: anywhere;
+}
+
+.table thead th {
     background: var(--c-bg);
+    color: var(--c-text-2);
     font-weight: 600;
-    color: var(--c-ink);
-    text-transform: uppercase;
-    font-size: 0.7rem;
-    letter-spacing: 0.08em;
 }
 
-.table tr:last-child td {
-    border-bottom: none;
+.table tbody :is(th, td) {
+    border-top: 1px solid var(--c-border);
 }
 
-.table tr:hover td {
+.table tbody th {
+    font-weight: 500;
+}
+
+.table tbody tr {
+    cursor: pointer;
+}
+
+.table tbody tr:hover {
     background-color: var(--c-border-inner);
 }
 
-/* Status Indicators */
+/* Opens the details of its row, for keyboard and screen reader users */
+.btn-row {
+    padding: 0.25rem 0;
+    border: none;
+    background: none;
+    font-weight: inherit;
+    text-align: start;
+    cursor: pointer;
+}
+
+.tr-clickable:hover .btn-row {
+    text-decoration: underline;
+}
+
+/* Status indicators */
+.status {
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 500;
+}
+
 .status-success {
     color: var(--c-success);
-    font-weight: 500;
 }
 
 .status-error {
     color: var(--c-danger);
-    font-weight: 500;
 }
 
 .status-pending {
     color: var(--c-warning);
-    font-weight: 500;
 }
 
-/* Actions — top-of-section primary buttons (Trigger Update, Add Host).
- * Right-aligned to match the Save Settings pattern. */
+/* Main button of a section, aligned to the end */
 .actions {
     display: flex;
     justify-content: flex-end;
     margin-bottom: 1.5rem;
 }
 
-.btn-small {
-    padding: 0.3rem 0.625rem;
-    font-size: 0.75rem;
-}
-
 .btn-icon {
-    width: 32px;
-    height: 32px;
-    padding: 0;
+    width: 2.25rem;
+    height: 2.25rem;
     border: none;
     border-radius: var(--radius);
     background: var(--c-border-inner);
-    color: var(--c-text-3);
+    color: var(--c-text);
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: all var(--transition);
+    transition: background-color var(--transition);
 }
 
 .btn-icon:hover {
     background: var(--c-border);
-    color: var(--c-text-2);
 }
 
-/* Primary in-row action (e.g. Force Update). Slate background, white icon —
- * matches nudge's `.btnIconDone`. */
+/* Primary in-row action (force update) */
 .btn-icon-done {
-    color: var(--c-surface);
+    color: var(--c-on-primary);
     background: var(--c-primary);
 }
 
@@ -420,112 +501,98 @@ body {
     background: var(--c-primary-hover);
 }
 
-/* Destructive in-row action (e.g. Delete). Subtle red tint, never solid;
- * the modal confirmation button is the one carrying the strong colour. */
+/* Destructive in-row action. Never solid: the confirmation button of the
+ * dialog is the one carrying the strong colour. */
 .btn-icon-delete {
-    color: var(--c-delete);
-    background: rgba(239, 68, 68, 0.04);
+    color: var(--c-danger);
 }
 
-.btn-icon-delete:hover {
-    color: var(--c-delete-hover);
-    background: rgba(239, 68, 68, 0.1);
-}
-
-/* Tight cluster of icon buttons inside a table cell. */
+/* Tight cluster of icon buttons inside a table cell */
 .row-actions {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
+    gap: 0.5rem;
 }
 
-/* Actions column: keep buttons flush right in both header and body. */
+/* Actions column: keep buttons flush to the end in both header and body */
 .table .col-actions {
-    text-align: right;
+    text-align: end;
     white-space: nowrap;
 }
 
-/* Modal */
+/* Dialogs */
 .modal {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.4);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 1000;
-}
-
-.modal-content {
-    background: var(--c-surface);
+    width: min(31.25rem, 100% - 2rem);
+    max-height: calc(100dvh - 2rem);
+    margin: auto;
     padding: 1.5rem;
+    overflow-y: auto;
+    border: 1px solid var(--c-border);
     border-radius: var(--radius-xxl);
+    background: var(--c-surface);
+    color: var(--c-text);
     box-shadow: var(--shadow-lg);
-    max-width: 500px;
-    width: 90%;
-    position: relative;
 }
 
-.modal-content h2 {
+.modal:modal {
+    overscroll-behavior: contain;
+}
+
+.modal::backdrop {
+    background: var(--c-backdrop);
+    overflow: hidden;
+    overscroll-behavior: contain;
+}
+
+.modal h1 {
     margin-bottom: 1rem;
-    border: none;
-    padding: 0;
-    font-size: 1rem;
+    padding-inline-end: 2.5rem;
+    font-size: 1.125rem;
     font-weight: 700;
-    color: var(--c-text);
+    color: var(--c-ink);
 }
 
 .close-modal {
     position: absolute;
-    top: 1rem;
-    right: 1rem;
-    cursor: pointer;
-    color: var(--c-text-3);
-    background: none;
+    inset-block-start: 0.75rem;
+    inset-inline-end: 0.75rem;
+    width: 2.75rem;
+    height: 2.75rem;
     border: none;
-    padding: 0.25rem;
+    border-radius: var(--radius);
+    background: none;
+    cursor: pointer;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: color var(--transition);
 }
 
 .close-modal:hover {
-    color: var(--c-text);
+    background: var(--c-border-inner);
 }
 
 .modal-actions {
     display: flex;
-    gap: 1rem;
+    flex-wrap: wrap;
+    gap: 0.75rem;
     justify-content: flex-end;
     margin-top: 1.5rem;
 }
 
-/* Row-details modal content (generic dl) */
+/* Row details */
 .details-list {
     display: grid;
     grid-template-columns: max-content 1fr;
     gap: 0.5rem 1rem;
-    margin: 0;
+    font-size: 0.875rem;
 }
 
 .details-list dt {
-    font-weight: 600;
-    color: var(--c-text-3);
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    align-self: center;
+    color: var(--c-text-2);
 }
 
 .details-list dd {
-    margin: 0;
-    color: var(--c-text);
-    font-size: 0.9rem;
-    word-break: break-word;
+    overflow-wrap: anywhere;
 }
 
 /* Pagination */
@@ -538,47 +605,31 @@ body {
 }
 
 #page-info {
-    color: var(--c-text-3);
+    color: var(--c-text-2);
     font-size: 0.875rem;
     font-variant-numeric: tabular-nums;
 }
 
-/* Settings Form */
+/* Settings form */
 .settings-form {
     background: var(--c-surface);
     padding: 2rem;
     border: 1px solid var(--c-border);
     border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-sm);
 }
 
-/* Two-column grid for the form fields. The submit button lives outside
- * the grid and stays full-width below. Collapses to one column on mobile. */
-.settings-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.25rem 2rem;
-    margin-bottom: 1rem;
+.settings-form .form-group {
+    max-width: 24rem;
 }
 
-@media (max-width: 768px) {
-    .settings-grid {
-        grid-template-columns: 1fr;
-    }
+.settings-form .actions {
+    margin-bottom: 0;
 }
 
-/* Right-align the submit button inside a form (matches the visual register
- * of `.modal-actions` but for in-page forms). */
-.form-actions {
-    display: flex;
-    justify-content: flex-end;
-    margin-top: 0.5rem;
-}
-
-/* ── Icon base (consumed by <use href="/static/icons.svg#i-X">) ── */
+/* Icons, consumed by <use href="/static/icons.svg#i-X"> */
 .icon {
-    width: 16px;
-    height: 16px;
+    width: 1rem;
+    height: 1rem;
     stroke: currentColor;
     stroke-width: 2;
     stroke-linecap: round;
@@ -590,24 +641,16 @@ body {
 }
 
 .icon-sm {
-    width: 14px;
-    height: 14px;
+    width: 0.875rem;
+    height: 0.875rem;
 }
 
 .icon-lg {
-    width: 20px;
-    height: 20px;
+    width: 1.25rem;
+    height: 1.25rem;
 }
 
-/* ── Brand logo in navbar (T003) ── */
-.brand-logo {
-    width: 24px;
-    height: 24px;
-    vertical-align: middle;
-    margin-right: 0.5rem;
-}
-
-/* ── External link (indigo accent — reserved for OVH panel/docs links) ── */
+/* External link (indigo accent, reserved for OVH panel/docs links) */
 .link-external {
     color: var(--c-shared);
     text-decoration: none;
@@ -620,60 +663,55 @@ body {
     text-decoration: underline;
 }
 
-/* ── Filter row (History page) ─────────────────────────────────
- * Mirrors nudge's HistoryPage `.filterRow` / `.filterField`. Stacks on
- * narrow viewports thanks to flex-wrap. */
+/* Filter row (History section) */
 .filter-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1rem;
-    margin-bottom: 1rem;
-}
-
-.filter-field {
-    display: flex;
-    flex-direction: column;
-    gap: 0.2rem;
-    flex: 1 1 12rem;
-    min-width: 12rem;
+    display: block;
     max-width: 24rem;
 }
 
-.filter-label {
-    font-size: 0.7rem;
-    color: var(--c-text-3);
-    font-weight: 500;
-    padding-left: 0.4rem;
-}
-
-.filter-select {
-    padding: 0.65rem 0.75rem;
-    border: 1px solid var(--c-border);
-    border-radius: var(--radius);
-    font-size: 0.875rem;
-    background: var(--c-surface);
-    color: var(--c-text);
-    width: 100%;
-    transition: border-color var(--transition), box-shadow var(--transition);
-}
-
-.filter-select:focus {
-    outline: none;
-    border-color: var(--c-text-3);
-    box-shadow: var(--shadow-focus);
-}
-
-/* ── App version footer (Settings page) ── */
+/* App version (Settings section) */
 .app-version {
-    text-align: center;
-    font-size: 0.7rem;
-    color: var(--c-text-3);
     margin-top: 1.5rem;
+    text-align: center;
+    font-size: 0.8125rem;
+    color: var(--c-text-2);
     font-variant-numeric: tabular-nums;
 }
 
+/* Fingers need bigger targets than a mouse pointer */
+@media (pointer: coarse) {
+    .btn,
+    .btn-text,
+    .btn-row,
+    .nav-link {
+        min-height: 2.75rem;
+    }
+
+    .btn-icon {
+        width: 2.75rem;
+        height: 2.75rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --transition: 0s;
+    }
+}
+
+/* Forced colours drop the backgrounds that mark these states */
+@media (forced-colors: active) {
+    .nav-link[aria-current="page"] {
+        outline: 2px solid Highlight;
+    }
+
+    .btn-icon {
+        border: 1px solid ButtonBorder;
+    }
+}
+
 /* Responsive */
-@media (max-width: 768px) {
+@media (max-width: 48rem) {
     .navbar {
         padding: 0.75rem 1rem;
         gap: 0.5rem;
@@ -695,40 +733,50 @@ body {
         padding: 1rem;
     }
 
-    .table {
-        font-size: 0.875rem;
+    .settings-form {
+        padding: 1rem;
     }
 
     .table th,
     .table td {
-        padding: 0.75rem 0.5rem;
+        padding: 0.625rem 0.5rem;
     }
 }
 
-@media (max-width: 640px) {
-    .nav-link-label {
+@media (max-width: 40rem) {
+    .navbar {
+        padding: 0.25rem 0.5rem;
+    }
+
+    .nav-brand {
         display: none;
     }
 
-    .nav-link {
-        padding: 0.5rem;
-        gap: 0;
+    .navbar nav,
+    .nav-links li {
+        flex: 1;
     }
 
-    /* Hide secondary table columns; details modal exposes them on tap */
+    /* Icon over a small label, so every destination keeps its visible name */
+    .nav-link {
+        flex-direction: column;
+        gap: 0.125rem;
+        width: 100%;
+        min-height: 3rem;
+        padding: 0.25rem;
+        font-size: 0.75rem;
+    }
+
+    .status-cards {
+        gap: 0.5rem;
+    }
+
+    .card {
+        padding: 0.75rem 1rem;
+    }
+
+    /* Hide secondary table columns; the details dialog shows them */
     .table .col-secondary {
         display: none;
-    }
-
-    .status-label {
-        display: none;
-    }
-
-    .table tbody tr.tr-clickable {
-        cursor: pointer;
-    }
-
-    .table tbody tr.tr-clickable:active {
-        background: var(--c-border-inner);
     }
 }

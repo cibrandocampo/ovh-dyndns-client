@@ -1,4 +1,5 @@
 {
+  "id": "/",
   "name": "OVH DynDNS Client",
   "short_name": "OVH DynDNS",
   "description": "Self-hosted client for OVH DynHost. Updates DNS records when your IP changes.",

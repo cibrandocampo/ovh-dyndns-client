@@ -14,10 +14,11 @@ const {
 const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://ovh-dyndns.cibran.es').toString()
 ---
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="motion-safe:scroll-smooth">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="text-scale" content="scale" />
     <meta name="color-scheme" content="dark" />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -27,7 +28,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://ovh-dyndns.
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content="/icons/pwa-512x512.png" />
+    <meta property="og:image" content={new URL('/icons/pwa-512x512.png', canonical).toString()} />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />

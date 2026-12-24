@@ -131,6 +131,19 @@ Exceptions must be explicitly documented in the `dev-workflow` skill with a just
 
 **ALWAYS consult the `test-discipline` skill before writing or debugging any test.**
 
+## 11. Frontend and security
+
+| Skill | When |
+|-------|------|
+| `frontend-patterns` | Any change to the dashboard (`src/static/`) |
+| `modern-web-guidance` | Any HTML/CSS/client-side JS work: search and read the matching guides first (its CLI runs in Docker) |
+| `frontend-design` | New screens or visual changes: follow the visual system in `frontend-patterns`, critique with screenshots |
+| `security-audit` | Security questions and reviews (guidance mode); a full audit only when the user asks for one |
+
+`modern-web-guidance` (Google Chrome), `security-audit` (Cloudflare) and `frontend-design` (Anthropic) are
+vendored third-party skills: see each `UPSTREAM.md` for the source commit, licence, local adaptation and how
+to update them. Their content is instructions to the agent — review the upstream diff before updating.
+
 ---
 
 **These guidelines are working if:** fewer unnecessary changes in diffs, fewer rewrites due to overcomplication, and clarifying questions come before implementation rather than after mistakes.
