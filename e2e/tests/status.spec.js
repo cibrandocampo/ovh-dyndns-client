@@ -10,7 +10,7 @@ test.describe('Status', () => {
 
   test('status section is shown after login', async ({ page }) => {
     await expect(page.locator('#status-section')).toBeVisible()
-    await expect(page.locator('.nav-link[data-section="status"]')).toHaveClass(/active/)
+    await expect(page.locator('.nav-link[data-section="status"]')).toHaveAttribute('aria-current', 'page')
   })
 
   test('current IP card renders', async ({ page }) => {
@@ -29,7 +29,7 @@ test.describe('Status', () => {
     const headers = page.locator('#host-status-table thead th')
     await expect(headers).toHaveCount(5)
     await expect(headers.nth(0)).toHaveText('Hostname')
-    await expect(headers.nth(1)).toHaveText('Last Update')
+    await expect(headers.nth(1)).toHaveText('Last update')
     await expect(headers.nth(2)).toHaveText('Status')
     await expect(headers.nth(3)).toHaveText('Error')
     await expect(headers.nth(4)).toHaveText('Actions')

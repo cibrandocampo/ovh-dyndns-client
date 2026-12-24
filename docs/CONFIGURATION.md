@@ -19,7 +19,7 @@
 | `LOGGER_NAME` | `ovh-dyndns` | Logger name |
 | `LOGGER_LEVEL` | `INFO` | Initial log level |
 | `IP_PROVIDER` | `ipify` | Public IP lookup service: `ipify`, `ifconfig_me`, `icanhazip`, `ipinfo`, `checkip`, `ipify_v6`, or `icanhazip_v6`. Read once at startup; an unknown value stops the app with an error listing the valid names. |
-| `ENABLE_API_DOCS` | unset (off) | Set to `1` to serve Swagger UI (`/docs`), ReDoc (`/redoc`) and the OpenAPI schema (`/openapi.json`). Off by default because these pages need no login; any other value keeps them off. The dev compose sets it to `1`. |
+| `ENABLE_API_DOCS` | unset (off) | **Development and pre-production only: never set it in production.** `1` serves Swagger UI (`/docs`), ReDoc (`/redoc`) and the OpenAPI schema (`/openapi.json`), which need no login and expose the whole API; any other value keeps them off. The dev compose sets it to `1`. The production image strips docstrings to save memory, so endpoints appear there without their long descriptions. |
 
 ### Public IP provider
 
@@ -178,7 +178,8 @@ LOGGER_LEVEL=INFO
 
 # Serve the interactive API docs (Swagger UI at /docs, ReDoc at /redoc) and the
 # OpenAPI schema (/openapi.json). Off by default: these pages need no login.
-# Set to 1 to enable them (the dev compose does).
+# Development and pre-production only (the dev compose sets it): never enable them
+# in production.
 # ENABLE_API_DOCS=1
 
 # Initial admin password.
