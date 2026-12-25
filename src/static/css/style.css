@@ -35,6 +35,17 @@
     --shadow-sm: 0 2px 8px rgb(0 0 0 / 0.1);
     --shadow-lg: 0 20px 60px rgb(0 0 0 / 0.15);
     --transition: 150ms ease;
+
+    /* Layout. The gutters also clear the notch of a phone in landscape. */
+    --nav-h: 56px;
+    --gutter: 2rem;
+    --gutter-start: max(var(--gutter), env(safe-area-inset-left, 0px));
+    --gutter-end: max(var(--gutter), env(safe-area-inset-right, 0px));
+
+    /* Focused elements must not end up under the fixed bars */
+    scroll-padding-block: 4.5rem calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 1rem);
+    /* Short and long sections keep the bars in the same place */
+    overflow-y: scroll;
 }
 
 * {
@@ -79,7 +90,7 @@ h1:focus-visible {
     position: absolute;
     inset-block-start: 0.5rem;
     inset-inline-start: 0.5rem;
-    z-index: 1;
+    z-index: 2;
     padding: 0.5rem 1rem;
     border-radius: var(--radius);
     background: var(--c-surface);
@@ -271,17 +282,22 @@ h1:focus-visible {
     color: var(--c-danger);
 }
 
-/* Navbar */
-.navbar {
-    background: var(--c-surface);
-    padding: 1rem 2rem;
+/* Header */
+.header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    min-height: 3.5rem;
+    /* Lines up with .main-content */
+    padding-inline: max(var(--gutter-start), (100% - 75rem) / 2 + var(--gutter)) max(var(--gutter-end), (100% - 75rem) / 2 + var(--gutter));
+    background: var(--c-surface);
     border-bottom: 1px solid var(--c-border);
 }
 
-.nav-brand {
+.brand {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
@@ -290,42 +306,107 @@ h1:focus-visible {
     letter-spacing: -0.01em;
 }
 
+/* Bottom navigation, shared design with nudge and fastapi-react-template: the current
+ * tab is a pill with its icon and label, the others show only their icon. Sized in px, and
+ * the label capped to the screen: a tab pushed out of a fixed bar cannot be scrolled to, so
+ * the four must fit with any system text size. */
+.bottom-nav {
+    position: fixed;
+    inset-inline: 0;
+    inset-block-end: 0;
+    z-index: 1;
+    padding-block-end: env(safe-area-inset-bottom, 0px);
+    background: var(--c-surface);
+    border-top: 1px solid var(--c-border);
+}
+
 .nav-links {
+    position: relative;
     display: flex;
-    gap: 0.5rem;
+    justify-content: space-around;
+    align-items: center;
+    max-width: 30rem;
+    height: var(--nav-h);
+    margin: 0 auto;
+    padding: 0 8px;
     list-style: none;
 }
 
+/* The pill: one element tethered to the current tab, slid by slidePill() in app.js */
+.nav-links::before {
+    content: '';
+    position: absolute;
+    position-anchor: --current-tab;
+    inset-block: anchor(top) anchor(bottom);
+    inset-inline: anchor(self-start) anchor(self-end);
+    border-radius: 999px;
+    background: var(--c-primary);
+}
+
 .nav-link {
+    /* Positioned so it paints above the pill */
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.4rem;
-    min-height: 2.5rem;
-    padding: 0.5rem 1rem;
-    border: none;
-    border-radius: var(--radius);
-    background: none;
-    color: var(--c-text);
-    font-size: 0.875rem;
-    font-weight: 500;
+    gap: 6px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 10px;
+    border-radius: 999px;
+    color: var(--c-text-2);
+    font-size: min(0.875rem, 7vw);
+    font-weight: 600;
     text-decoration: none;
-    cursor: pointer;
-    transition: background-color var(--transition);
+    -webkit-tap-highlight-color: transparent;
+    transition: color 200ms ease, padding 200ms ease;
 }
 
 .nav-link:hover {
-    background-color: var(--c-border-inner);
+    color: var(--c-ink);
 }
 
 .nav-link[aria-current="page"] {
-    background-color: var(--c-primary);
+    anchor-name: --current-tab;
+    padding: 0 14px;
     color: var(--c-on-primary);
+}
+
+.nav-link .icon {
+    width: 24px;
+    height: 24px;
+}
+
+/* Always in the DOM (it names the tab), visible only on the current one. Browsers
+ * without interpolate-size swap the labels at once. */
+.nav-link-label {
+    interpolate-size: allow-keywords;
+    width: 0;
+    overflow: hidden;
+    opacity: 0;
+    white-space: nowrap;
+    transition: width 200ms ease, opacity 150ms ease;
+}
+
+.nav-link[aria-current="page"] .nav-link-label {
+    width: auto;
+    opacity: 1;
+}
+
+/* Without anchor positioning, the current tab paints its own pill */
+@supports not (anchor-name: --current-tab) {
+    .nav-links::before {
+        content: none;
+    }
+
+    .nav-link[aria-current="page"] {
+        background: var(--c-primary);
+    }
 }
 
 /* Main content */
 .main-content {
-    padding: 2rem;
+    padding: var(--gutter) var(--gutter-end) calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 2rem) var(--gutter-start);
     max-width: 75rem;
     margin: 0 auto;
 }
@@ -682,8 +763,7 @@ h1:focus-visible {
 @media (pointer: coarse) {
     .btn,
     .btn-text,
-    .btn-row,
-    .nav-link {
+    .btn-row {
         min-height: 2.75rem;
     }
 
@@ -697,12 +777,17 @@ h1:focus-visible {
     :root {
         --transition: 0s;
     }
+
+    .nav-link,
+    .nav-link-label {
+        transition: none;
+    }
 }
 
 /* Forced colours drop the backgrounds that mark these states */
 @media (forced-colors: active) {
     .nav-link[aria-current="page"] {
-        outline: 2px solid Highlight;
+        border: 2px solid CanvasText;
     }
 
     .btn-icon {
@@ -712,25 +797,8 @@ h1:focus-visible {
 
 /* Responsive */
 @media (max-width: 48rem) {
-    .navbar {
-        padding: 0.75rem 1rem;
-        gap: 0.5rem;
-    }
-
-    .nav-brand-label {
-        display: none;
-    }
-
-    .nav-links {
-        gap: 0.25rem;
-    }
-
-    .nav-link {
-        padding: 0.5rem 0.6rem;
-    }
-
-    .main-content {
-        padding: 1rem;
+    :root {
+        --gutter: 1rem;
     }
 
     .settings-form {
@@ -744,29 +812,6 @@ h1:focus-visible {
 }
 
 @media (max-width: 40rem) {
-    .navbar {
-        padding: 0.25rem 0.5rem;
-    }
-
-    .nav-brand {
-        display: none;
-    }
-
-    .navbar nav,
-    .nav-links li {
-        flex: 1;
-    }
-
-    /* Icon over a small label, so every destination keeps its visible name */
-    .nav-link {
-        flex-direction: column;
-        gap: 0.125rem;
-        width: 100%;
-        min-height: 3rem;
-        padding: 0.25rem;
-        font-size: 0.75rem;
-    }
-
     .status-cards {
         gap: 0.5rem;
     }
@@ -778,5 +823,20 @@ h1:focus-visible {
     /* Hide secondary table columns; the details dialog shows them */
     .table .col-secondary {
         display: none;
+    }
+}
+
+/* The narrowest phones: absolute dates and status badges do not wrap */
+@media (max-width: 24rem) {
+    .table th,
+    .table td {
+        padding-inline: 0.25rem;
+    }
+}
+
+/* Phone in landscape: leave the height to the content */
+@media (max-height: 30rem) {
+    .header {
+        position: static;
     }
 }

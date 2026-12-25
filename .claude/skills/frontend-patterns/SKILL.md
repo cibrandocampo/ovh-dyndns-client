@@ -40,6 +40,11 @@ Every page except the API docs carries a strict CSP (`'self'` only, see `src/api
 - Dashboard sections (`.section`: status, hosts, history, settings) are the URL hash (`#hosts`), so links,
   Back and reload work. `showSection(name)` shows one, marks its nav link with `aria-current="page"`, sets
   the document title and loads its data (`sectionLoaders`).
+- The sections' links are a bar fixed to the bottom at every width, shared design with nudge and
+  fastapi-react-template: the current tab is a pill with icon and label, the others show only the icon (the
+  label stays in the DOM as their name). `slidePill()` moves the pill in step with the labels' 200 ms
+  transitions in `style.css`: change both together. Anything fixed or at the end of a page clears the bar
+  with `--nav-h` plus the bottom safe area. The bar is sized in px so that every tab fits with large text. Log out is in the header.
 - After a page change caused by the user, `focusPage(id)` moves the focus to the new page.
 - Hiding uses the `.hidden` class, never inline styles.
 
@@ -100,7 +105,7 @@ follow the system theme: a new colour needs both values. Use the tokens, never r
 - **Shape**: `--radius`, `--radius-lg`, `--radius-xxl` (6–12 px); `--shadow-lg` only on floating layers
   (dialogs, login card). Cards and tables use a border, not a shadow.
 - **Type**: the system font stack; sentence case everywhere, no all-caps labels. Fields use at least 1rem (iOS zooms otherwise).
-- **Responsive**: breakpoints at 48rem and 40rem; secondary table columns use `.col-secondary` and
+- **Responsive**: breakpoints at 48rem and 40rem, plus 24rem for table padding and a 30rem height for the header; secondary table columns use `.col-secondary` and
   hide on small screens. `@media (pointer: coarse)` enlarges the targets to 44 px.
 - **Icons**: `<svg class="icon"><use href="/static/icons.svg#i-name"/></svg>`; stroke and size come from
   `.icon` (`.icon-sm`, `.icon-lg`). A new icon is a new `<symbol>` from Lucide, with no inline stroke or
