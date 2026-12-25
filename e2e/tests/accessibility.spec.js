@@ -134,5 +134,14 @@ for (const colorScheme of ['light', 'dark']) {
         expect(overflow, section).toBeLessThanOrEqual(0)
       }
     })
+
+    test('a host updated long ago does not widen the page', async ({ page }) => {
+      const old = { ...host, last_update: '2020-12-25T10:00:00Z', last_status: true }
+      await page.route('**/api/status/', route => route.fulfill({ json: { current_ip: '1.2.3.4', last_check: null, next_check: null, hosts: [old] } }))
+      await openDashboard(page)
+      await expect(page.locator('#host-status-table tbody tr')).toHaveCount(1)
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
+      expect(overflow).toBeLessThanOrEqual(0)
+    })
   })
 }

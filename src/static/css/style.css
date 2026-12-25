@@ -826,6 +826,14 @@ h1:focus-visible {
     }
 }
 
+/* The narrowest phones: absolute dates and status badges do not wrap */
+@media (max-width: 24rem) {
+    .table th,
+    .table td {
+        padding-inline: 0.25rem;
+    }
+}
+
 /* Phone in landscape: leave the height to the content */
 @media (max-height: 30rem) {
     .header {
