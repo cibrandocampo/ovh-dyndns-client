@@ -6,7 +6,7 @@ pydantic~=2.14
 requests~=2.34
 
 # API
-fastapi~=0.165.0
+fastapi~=0.165.2
 uvicorn~=0.54.0
 
 # Database
@@ -14,7 +14,7 @@ sqlalchemy~=2.1
 
 # Authentication
 PyJWT~=2.15
-bcrypt~=5.0
-python-multipart~=0.0.34
+bcrypt~=5.1
+python-multipart~=0.0.37
 cryptography~=50.0
 slowapi~=0.1.10
