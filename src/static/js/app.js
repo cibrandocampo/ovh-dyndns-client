@@ -145,12 +145,37 @@ function sectionFromHash() {
     return Object.hasOwn(sectionLoaders, name) ? name : null;
 }
 
+// Slides the pill of the bottom bar from one tab to another. The tabs move while their
+// labels fold and unfold, so the end is measured with those transitions jumped to their
+// end and then restarted: both run the same 200 ms ease (style.css) and stay together.
+function slidePill(from, to) {
+    if (!from || from === to || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const list = to.closest('ul');
+    const boxOf = (link) => {
+        const { left, width } = link.getBoundingClientRect();
+        return { left: `${left - list.getBoundingClientRect().left}px`, width: `${width}px`, right: 'auto' };
+    };
+    const start = boxOf(from);
+    const transitions = list.getAnimations({ subtree: true });
+    transitions.forEach(t => { t.currentTime = t.effect.getComputedTiming().endTime; });
+    const end = boxOf(to);
+    transitions.forEach(t => {
+        t.currentTime = 0;
+        t.play(); // WebKit leaves it paused otherwise
+    });
+    list.animate([start, end], { duration: 200, easing: 'ease', pseudoElement: '::before' });
+}
+
 function showSection(name) {
+    const previousLink = document.querySelector('.nav-link[aria-current]');
     document.querySelectorAll('.section').forEach(s => s.classList.toggle('hidden', s.id !== `${name}-section`));
     document.querySelectorAll('.nav-link[data-section]').forEach(link => {
         if (link.dataset.section === name) link.setAttribute('aria-current', 'page');
         else link.removeAttribute('aria-current');
     });
+    slidePill(previousLink, document.querySelector('.nav-link[aria-current]'));
+    window.scrollTo(0, 0); // the bar is reachable from anywhere in a long section
     document.title = `${byId(`${name}-section`).querySelector('h1').textContent} | OVH DynDNS Client`;
     showMessage('');
     sectionLoaders[name]();
