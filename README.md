@@ -90,6 +90,16 @@ Log verbosity is controlled by the `LOGGER_LEVEL` environment variable (`DEBUG`,
 
 ---
 
+## Before you start: DynHost in OVH
+
+The client updates DynHost records that already exist in OVH; it does not create them. The domain must use OVH's nameservers and DNS zone. In the OVHcloud console, open the domain's **DynHost** tab and follow OVH's [DynHost guide](https://docs.ovhcloud.com/en/guides/web-cloud/domains/dns-dynhost):
+
+1. **[Create a login](https://docs.ovhcloud.com/en/guides/web-cloud/domains/dns-dynhost#1---create-a-dynhost-username)** (`Logins` → `Add a login`). Its full name is `domain.tld-suffix`. Set its sub-domain to the one it will update, or to `*` to use the same login for all of them.
+2. **[Create the record](https://docs.ovhcloud.com/en/guides/web-cloud/domains/dns-dynhost#2---create-the-dynamic-dns-record-dynhost)** (`Records` → `Add a record`) with your current IP. Use `@` for the domain itself. The subdomain must not already have an `A` or `AAAA` record in the zone.
+3. **Add the host in the client**, once it is running: the full hostname (`home.example.com`, or `example.com` for `@`), the login's full name and its password. The client then does [OVH's third step](https://docs.ovhcloud.com/en/guides/web-cloud/domains/dns-dynhost#3---automate-the-dynhost-update), the automatic updates.
+
+> **Wildcards are not supported**: OVH does not allow a DynHost record for `*`, so the client rejects hostnames such as `*.example.com`. The `*` of step 1 is only for the login. To make other names follow the same IP, add ordinary `CNAME` records in the DNS zone (`*` or a single subdomain) that point to a host the client updates, such as `home.example.com`.
+
 ## Quick Start
 
 1. **Create `docker-compose.yaml`:**
@@ -237,7 +247,7 @@ Claude writes most of the code, tests and documentation; the maintainer sets the
 - [Project website](https://ovh-dyndns.cibran.es/) — Marketing landing with screenshots and self-host walkthrough
 - [GitHub Repository](https://github.com/cibrandocampo/ovh-dyndns-client)
 - [Docker Hub](https://hub.docker.com/r/cibrandocampo/ovh-dyndns-client)
-- [OVH DynHost Documentation](https://docs.ovh.com/gb/en/domains/hosting_dynhost/)
+- [OVH DynHost guide](https://docs.ovhcloud.com/en/guides/web-cloud/domains/dns-dynhost)
 
 ## Support
 

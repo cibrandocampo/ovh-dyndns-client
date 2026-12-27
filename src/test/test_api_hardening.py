@@ -59,6 +59,7 @@ class _ApiTestCase(unittest.TestCase):
 
 class TestHostInputValidation(_ApiTestCase):
     INVALID_HOSTNAMES = [
+        "*.example.com",  # OVH does not allow wildcard DynHost records
         "",
         "a.example.com&myip=1.2.3.4",
         "a.example.com#frag",

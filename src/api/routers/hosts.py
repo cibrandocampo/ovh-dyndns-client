@@ -14,6 +14,7 @@ logger = Logger.get_logger()
 
 # Fully qualified domain name: dot-separated labels of 1-63 letters, digits or
 # hyphens (no leading/trailing hyphen), at least two labels, 253 chars max.
+# No wildcards: OVH does not allow DynHost records for "*".
 _LABEL = r"(?!-)[A-Za-z0-9-]{1,63}(?<!-)"
 FQDN_RE = re.compile(rf"^(?=.{{1,253}}$){_LABEL}(?:\.{_LABEL})+$")
 
