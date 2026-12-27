@@ -1,5 +1,6 @@
 # DynDNS Client for OVH
 
+<!-- hub:skip: lines up to hub:end are left out on Docker Hub, which stacks inline images -->
 <p align="center">
   <a href="https://hub.docker.com/r/cibrandocampo/ovh-dyndns-client"><img src="https://img.shields.io/docker/pulls/cibrandocampo/ovh-dyndns-client?logo=docker&label=Docker%20Hub&color=blue" alt="Docker Hub pulls"/></a>
   <a href="https://github.com/cibrandocampo/ovh-dyndns-client"><img src="https://img.shields.io/badge/Source-GitHub-181717?logo=github&logoColor=white" alt="Source on GitHub"/></a>
@@ -14,10 +15,13 @@
   <img src="https://img.shields.io/badge/SQLite-3-003B57?logo=sqlite&logoColor=white" alt="SQLite 3"/>
   <img src="https://img.shields.io/badge/Docker-amd64%20%7C%20arm64%20%7C%20arm%2Fv7-2496ED?logo=docker&logoColor=white" alt="Docker images for amd64, arm64 and arm/v7"/>
 </p>
+<!-- hub:end -->
 
 <p align="center">
+  <!-- hub:skip -->
   <img src="https://raw.githubusercontent.com/cibrandocampo/ovh-dyndns-client/main/src/static/icons/pwa-512x512.png" width="96" alt="OVH DynDNS Client icon"/>
   <br/><br/>
+  <!-- hub:end -->
   <i>Your IP changes. Your domains shouldn't.</i>
   <br/>
   Point your OVH domains to a dynamic IP and forget about it. One container, no external dependencies. Your server, your rules.
@@ -36,7 +40,7 @@
 ---
 
 > [!IMPORTANT]
-> **Coming from v4.x.x or earlier? Read this before upgrading.**
+> Coming from v4.x.x or earlier? Read this before upgrading.
 >
 > v5.0.0 makes `./data` load-bearing: a new `data/.encryption_key`
 > (auto-generated on first boot) protects every OVH password stored in
@@ -104,53 +108,53 @@ The client updates DynHost records that already exist in OVH; it does not create
 
 1. **Create `docker-compose.yaml`:**
 
-```yaml
-services:
-  ovh-dyndns-client:
-    image: cibrandocampo/ovh-dyndns-client:${DOCKER_OVH_VERSION:-stable}
-    container_name: "${PROJECT_NAME:-ovh-dyndns-client}"
-    init: true
-    restart: unless-stopped
-    env_file:
-      - .env
-    ports:
-      - "${API_PORT:-8000}:${API_PORT:-8000}"
-    volumes:
-      - ovh-dyndns-data:/app/data
-    healthcheck:
-      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://127.0.0.1:${API_PORT:-8000}/health"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 40s
+   ```yaml
+   services:
+     ovh-dyndns-client:
+       image: cibrandocampo/ovh-dyndns-client:${DOCKER_OVH_VERSION:-stable}
+       container_name: "${PROJECT_NAME:-ovh-dyndns-client}"
+       init: true
+       restart: unless-stopped
+       env_file:
+         - .env
+       ports:
+         - "${API_PORT:-8000}:${API_PORT:-8000}"
+       volumes:
+         - ovh-dyndns-data:/app/data
+       healthcheck:
+         test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://127.0.0.1:${API_PORT:-8000}/health"]
+         interval: 30s
+         timeout: 10s
+         retries: 3
+         start_period: 40s
 
-volumes:
-  ovh-dyndns-data:
-    driver: local
-    driver_opts:
-      type: "none"
-      o: "bind"
-      device: "${DATA_PATH:-./data}"
-```
+   volumes:
+     ovh-dyndns-data:
+       driver: local
+       driver_opts:
+         type: "none"
+         o: "bind"
+         device: "${DATA_PATH:-./data}"
+   ```
 
 2. **Create `.env` and data directory:**
 
-```bash
-touch .env
-mkdir -p data
-```
+   ```bash
+   touch .env
+   mkdir -p data
+   ```
 
-All variables have defaults — `.env` can stay empty or be used to override them (see [docs/CONFIGURATION.md](https://github.com/cibrandocampo/ovh-dyndns-client/blob/main/docs/CONFIGURATION.md)).
+   All variables have defaults — `.env` can stay empty or be used to override them (see [docs/CONFIGURATION.md](https://github.com/cibrandocampo/ovh-dyndns-client/blob/main/docs/CONFIGURATION.md)).
 
 3. **Run:**
 
-```bash
-docker compose up -d
-```
+   ```bash
+   docker compose up -d
+   ```
 
 4. **Access:** Open http://localhost:8000
 
-Default credentials: `admin` / `admin` (password change required on first login)
+   Default credentials: `admin` / `admin` (password change required on first login)
 
 ### Installation recommendations
 
