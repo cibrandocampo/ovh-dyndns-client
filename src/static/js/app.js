@@ -134,6 +134,7 @@ const sectionLoaders = {
     status: loadStatus,
     hosts: loadHosts,
     history: () => {
+        loadFailingHosts();
         loadHistoryHostnames();
         loadHistory();
     },
@@ -187,7 +188,7 @@ window.addEventListener('hashchange', () => {
 });
 
 // Clicking the current section reloads its data (the hash does not change).
-document.querySelectorAll('.nav-link[data-section]').forEach(link => {
+document.querySelectorAll('a[data-section]').forEach(link => {
     link.addEventListener('click', () => {
         if (link.hash === location.hash) showSection(link.dataset.section);
     });
@@ -364,10 +365,49 @@ function statusBadge(status) {
     return badge;
 }
 
+// Header notice with the number of hosts whose last update failed
+function showFailingHosts(hosts) {
+    const notice = byId('failing-hosts');
+    const count = hosts.filter(h => h.last_status === false).length;
+    byId('failing-count').textContent = count;
+    notice.setAttribute('aria-label', `${count} failing ${count === 1 ? 'host' : 'hosts'}`);
+    // Hiding the focused link would drop the keyboard focus.
+    if (count === 0 && document.activeElement === notice) focusPage('dashboard');
+    notice.classList.toggle('hidden', count === 0);
+}
+
+let lastStatusRequest = 0;
+
+// Read the status and update the header notice. Several sections ask for it, so a response
+// that arrives after a newer request is dropped (null).
+async function fetchStatus() {
+    const request = ++lastStatusRequest;
+    try {
+        const data = await API.get('/api/status/');
+        if (request !== lastStatusRequest) return null;
+        showFailingHosts(data.hosts);
+        return data;
+    } catch (error) {
+        if (request !== lastStatusRequest) return null;
+        showFailingHosts([]);
+        throw error;
+    }
+}
+
+// For the sections that do not show the status themselves
+async function loadFailingHosts() {
+    try {
+        await fetchStatus();
+    } catch (error) {
+        showLoadError('the status', error);
+    }
+}
+
 // Status
 async function loadStatus() {
     try {
-        const data = await API.get('/api/status/');
+        const data = await fetchStatus();
+        if (!data) return;
 
         byId('current-ip').textContent = data.current_ip || 'Unknown';
         byId('last-check').textContent = formatFullTime(data.last_check);
@@ -408,6 +448,7 @@ byId('trigger-update').addEventListener('click', (e) => {
 
 // Hosts
 async function loadHosts() {
+    loadFailingHosts();
     try {
         renderTable('hosts-table', 'host-row', await API.get('/api/hosts/'), {
             hostname: text('hostname'),
@@ -598,6 +639,7 @@ byId('history-filter-hostname').addEventListener('change', () => loadHistory());
 
 // Settings
 async function loadSettings() {
+    loadFailingHosts();
     byId('settings-message').textContent = '';
     try {
         byId('update-interval').value = (await API.get('/api/settings/')).update_interval;

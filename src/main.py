@@ -11,6 +11,7 @@ from application.controller import UpdateDnsController
 from infrastructure.clients.http_ip_client import create_ip_provider
 from infrastructure.clients.ovh_client import OvhClient
 from infrastructure.database import (
+    DEFAULT_UPDATE_INTERVAL,
     SqliteRepository,
     has_encrypted_hosts,
     init_db,
@@ -25,9 +26,6 @@ from infrastructure.secrets import (
 
 # Initialize logger
 logger = Logger.get_logger()
-
-
-DEFAULT_UPDATE_INTERVAL = 300
 
 
 class SchedulerThread(threading.Thread):

@@ -4,7 +4,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 
 from api.dependencies import get_current_user
-from infrastructure.database import SqliteRepository
+from infrastructure.database import DEFAULT_UPDATE_INTERVAL, SqliteRepository
 
 router = APIRouter(prefix="/api/status", tags=["status"])
 
@@ -52,7 +52,7 @@ async def get_status(current_user: dict = Depends(get_current_user)):
     next_check = None
     last_check = state.get("last_check")
     if last_check:
-        interval = settings.get("update_interval", 300)
+        interval = settings.get("update_interval", DEFAULT_UPDATE_INTERVAL)
         last_check_dt = datetime.fromisoformat(last_check)
         next_check_dt = last_check_dt + timedelta(seconds=interval)
         next_check = next_check_dt.isoformat()

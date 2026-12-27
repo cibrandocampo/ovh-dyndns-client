@@ -290,6 +290,7 @@ h1:focus-visible {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 12px;
     min-height: 3.5rem;
     /* Lines up with .main-content */
     padding-inline: max(var(--gutter-start), (100% - 75rem) / 2 + var(--gutter)) max(var(--gutter-end), (100% - 75rem) / 2 + var(--gutter));
@@ -304,6 +305,41 @@ h1:focus-visible {
     font-weight: 700;
     color: var(--c-primary);
     letter-spacing: -0.01em;
+    line-height: 1.25;
+}
+
+/* Sized in px, like the bottom bar: Log out must stay on screen with any system text size */
+.header .btn-icon {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+}
+
+/* Hosts whose last update failed: links to Status */
+.failing-hosts {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 6px;
+    min-height: 36px;
+    margin-inline-start: auto;
+    padding: 0 12px;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    color: var(--c-danger);
+    font-size: min(0.875rem, 5vw);
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.failing-hosts .icon {
+    width: 1em;
+    height: 1em;
+}
+
+.failing-hosts:hover {
+    background: var(--c-border-inner);
 }
 
 /* Bottom navigation, shared design with nudge and fastapi-react-template: the current
@@ -767,6 +803,15 @@ h1:focus-visible {
         min-height: 2.75rem;
     }
 
+    .failing-hosts {
+        min-height: 44px;
+    }
+
+    .header .btn-icon {
+        width: 44px;
+        height: 44px;
+    }
+
     .btn-icon {
         width: 2.75rem;
         height: 2.75rem;
@@ -831,6 +876,13 @@ h1:focus-visible {
     .table th,
     .table td {
         padding-inline: 0.25rem;
+    }
+}
+
+/* No room for the name next to the notice. In em, so large text counts as a narrow screen. */
+@media (max-width: 19em) {
+    .header:has(.failing-hosts:not(.hidden)) .brand-name {
+        display: none;
     }
 }
 

@@ -71,8 +71,12 @@
         <header class="header">
             <div class="brand">
                 <img src="/static/icons/source.svg" alt="" width="24" height="24">
-                <span>OVH DynDNS Client</span>
+                <span class="brand-name">OVH DynDNS Client</span>
             </div>
+            <a href="#status" data-section="status" id="failing-hosts" class="failing-hosts hidden">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="/static/icons.svg#i-x-circle"/></svg>
+                <span><span id="failing-count"></span> failing</span>
+            </a>
             <button type="button" id="logout-link" class="btn-icon" aria-label="Log out" title="Log out">
                 <svg class="icon" aria-hidden="true"><use href="/static/icons.svg#i-log-out"/></svg>
             </button>

@@ -5,6 +5,8 @@ from sqlalchemy.orm import declarative_base
 
 Base = declarative_base()
 
+DEFAULT_UPDATE_INTERVAL = 5 * 60  # seconds
+
 
 class User(Base):
     __tablename__ = "users"
@@ -19,7 +21,7 @@ class Settings(Base):
     __tablename__ = "settings"
 
     id = Column(Integer, primary_key=True, default=1)
-    update_interval = Column(Integer, default=300)
+    update_interval = Column(Integer, default=DEFAULT_UPDATE_INTERVAL)
 
 
 class Host(Base):
