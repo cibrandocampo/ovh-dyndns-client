@@ -70,9 +70,44 @@ class TestSeed(unittest.TestCase):
         self.assertEqual(counts["hosts"], 5)
         self.assertEqual(counts["state"], 1)
         self.assertEqual(counts["settings"], 1)
-        # set_ip + 5 host_created + 4 host_updated/failed + len(HISTORY_EVENTS)
-        # ≥ 25 rows so the paginated view (limit=20) shows two pages.
+        # More than one page of the history view (limit=20).
         self.assertGreaterEqual(counts["history"], 25)
+
+    def test_state_matches_history(self):
+        import seed
+
+        from infrastructure.database import SqliteRepository
+
+        seed.seed(reset=False)
+        repo = SqliteRepository()
+        events = repo.get_history(limit=100)
+        events.reverse()  # oldest first
+
+        ips = [e["ip"] for e in events if e["action"] == "ip_changed"]
+        self.assertEqual(ips[-1], repo.get_state()["current_ip"])
+        self.assertEqual(len(ips), len(set(ips)))
+
+        existing = set()
+        for event in events:
+            name = event["hostname"]
+            if event["action"] == "host_created":
+                existing.add(name)
+            elif name:
+                self.assertIn(name, existing, f"{event['action']} before {name} was created")
+                if event["action"] == "host_deleted":
+                    existing.remove(name)
+        self.assertEqual(existing, {h["hostname"] for h in repo.get_all_hosts()})
+
+        for host in repo.get_all_hosts():
+            updates = [
+                e
+                for e in events
+                if e["hostname"] == host["hostname"]
+                and (e["action"] == "host_failed" or e["details"] == "DNS update successful")
+            ]
+            last = updates[-1] if updates else None
+            self.assertEqual(host["last_update"], last and last["timestamp"])
+            self.assertEqual(host["last_error"], last["details"] if last and last["action"] == "host_failed" else None)
 
     def test_admin_must_change_password_is_false(self):
         import seed
