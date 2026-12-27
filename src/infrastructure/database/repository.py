@@ -8,7 +8,7 @@ from domain.hostconfig import HostConfig
 from infrastructure.crypto import decrypt_password, encrypt_password
 
 from .database import get_db_session
-from .models import History, Host, Settings, State, User
+from .models import DEFAULT_UPDATE_INTERVAL, History, Host, Settings, State, User
 
 
 def _iso_utc(dt: Optional[datetime]) -> Optional[str]:
@@ -346,7 +346,7 @@ class SqliteRepository(IpStateStore, HostsRepository):
             settings = db.query(Settings).filter(Settings.id == 1).first()
             if settings:
                 return {"update_interval": settings.update_interval}
-            return {"update_interval": 300}
+            return {"update_interval": DEFAULT_UPDATE_INTERVAL}
 
     def update_settings(self, update_interval: int = None) -> dict:
         """Update application settings."""
@@ -372,5 +372,5 @@ class SqliteRepository(IpStateStore, HostsRepository):
         with get_db_session() as db:
             settings = db.query(Settings).filter(Settings.id == 1).first()
             if not settings:
-                settings = Settings(id=1, update_interval=300)
+                settings = Settings(id=1, update_interval=DEFAULT_UPDATE_INTERVAL)
                 db.add(settings)
