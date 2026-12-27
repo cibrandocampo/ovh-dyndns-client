@@ -25,57 +25,72 @@ from pathlib import Path
 sys.path.insert(0, str(Path("/app")))
 
 from api.auth import hash_password  # noqa: E402
+from infrastructure.crypto import encrypt_password  # noqa: E402
 from infrastructure.database import SqliteRepository, init_db  # noqa: E402
 from infrastructure.database.database import get_db_session  # noqa: E402
 from infrastructure.database.models import History, Host, Settings, State, User  # noqa: E402
 
 ADMIN_USERNAME = os.getenv("ADMIN_USERNAME", "admin")
 ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "admin")
-PUBLIC_IP = "1.2.3.4"
+# Addresses from the ranges reserved for documentation (RFC 5737)
+FIRST_IP = "203.0.113.42"
+SECOND_IP = "198.51.100.7"
+PUBLIC_IP = "203.0.113.86"
 
-# (hostname, username, password, last_status, last_error, age_minutes)
+# (hostname, username, password). Usernames follow OVH's format: domain.tld-suffix.
 HOSTS: list[tuple] = [
-    ("home.example.com", "ovh-user-home", "ovh-pass-1", True, None, 5),
-    ("vpn.example.com", "ovh-user-vpn", "ovh-pass-2", True, None, 10),
-    ("files.example.com", "ovh-user-files", "ovh-pass-3", True, None, 60),
-    (
-        "nas.example.com",
-        "ovh-user-nas",
-        "ovh-pass-4",
-        False,
-        "Authentication failed - check username/password",
-        30,
-    ),
-    ("media.example.com", "ovh-user-media", "ovh-pass-5", None, None, None),
+    ("home.example.com", "example.com-home", "ovh-pass-1"),
+    ("vpn.example.com", "example.com-vpn", "ovh-pass-2"),
+    ("files.example.com", "example.com-files", "ovh-pass-3"),
+    ("nas.example.com", "example.com-nas", "ovh-pass-4"),
+    ("media.example.com", "example.com-media", "ovh-pass-5"),
 ]
 
-# Synthetic past events to fill the history pages. Mix of ip_changed,
-# host_updated (success), host_failed, host_created/deleted, settings.
-# (action, hostname, ip, details, age_hours)
-HISTORY_EVENTS: list[tuple] = [
-    ("ip_changed", None, "192.168.0.10", "IP changed from None to 192.168.0.10", 168),
-    ("host_updated", "home.example.com", None, "DNS update successful", 167),
-    ("host_failed", "nas.example.com", None, "HTTP 401: Unauthorized", 165),
-    ("host_updated", "vpn.example.com", None, "DNS update successful", 100),
-    ("settings_updated", None, None, "Settings updated: interval=300, level=INFO", 90),
-    ("ip_changed", None, "10.20.30.40", "IP changed from 192.168.0.10 to 10.20.30.40", 80),
-    ("host_updated", "home.example.com", None, "DNS update successful", 79),
-    ("host_updated", "files.example.com", None, "DNS update successful", 78),
-    (
-        "host_failed",
-        "nas.example.com",
-        None,
-        "Hostname not found - check DynHost configuration in OVH",
-        75,
-    ),
-    ("ip_changed", None, "203.0.113.42", "IP changed from 10.20.30.40 to 203.0.113.42", 50),
-    ("host_updated", "home.example.com", None, "DNS update successful", 49),
-    ("host_updated", "vpn.example.com", None, "DNS update successful", 48),
-    ("host_updated", "files.example.com", None, "DNS update successful", 47),
-    ("host_failed", "nas.example.com", None, "Authentication failed - check username/password", 46),
-    ("host_created", "files.example.com", None, "Host files.example.com created", 30),
-    ("host_deleted", "old-server.example.com", None, "Host old-server.example.com deleted", 25),
-    ("ip_changed", None, PUBLIC_IP, f"IP changed from 203.0.113.42 to {PUBLIC_IP}", 1),
+DNS_OK = "DNS update successful"
+AUTH_ERROR = "Authentication failed - check username/password"
+HOUR = 60
+DAY = 24 * HOUR
+LAST_CHECK = 2  # minutes ago
+
+
+def _created(age: int, *hostnames: str) -> list[tuple]:
+    return [(age, "host_created", name, None, f"Host {name} created") for name in hostnames]
+
+
+def _updated(age: int, *hostnames: str) -> list[tuple]:
+    return [(age, "host_updated", name, None, DNS_OK) for name in hostnames]
+
+
+def _ip_changed(age: int, old: str | None, new: str) -> list[tuple]:
+    return [(age, "ip_changed", None, new, f"IP changed from {old} to {new}")]
+
+
+# One week of the app's life, oldest first: (minutes ago, action, hostname, ip, details), with the
+# texts the app writes. The state of each host is read from here, so both always agree.
+TIMELINE: list[tuple] = [
+    *_created(7 * DAY, "home.example.com", "vpn.example.com", "nas.example.com", "old-server.example.com"),
+    *_ip_changed(7 * DAY - 5, None, FIRST_IP),
+    *_updated(7 * DAY - 5, "home.example.com", "vpn.example.com", "nas.example.com", "old-server.example.com"),
+    (6 * DAY, "settings_updated", None, None, "Settings updated: interval=300"),
+    # A new IP; OVH fails once for a host and the next cycle fixes it.
+    *_ip_changed(4 * DAY, FIRST_IP, SECOND_IP),
+    (4 * DAY, "host_failed", "home.example.com", None, "OVH service error - try again later"),
+    *_updated(4 * DAY, "vpn.example.com", "nas.example.com", "old-server.example.com"),
+    *_updated(4 * DAY - 5, "home.example.com"),
+    (3 * DAY, "host_deleted", "old-server.example.com", None, "Host old-server.example.com deleted"),
+    *_created(2 * DAY, "files.example.com"),
+    *_updated(2 * DAY - 3, "files.example.com"),
+    *_ip_changed(2 * HOUR, SECOND_IP, PUBLIC_IP),
+    *_updated(2 * HOUR, "home.example.com", "vpn.example.com", "nas.example.com", "files.example.com"),
+    # Update forced from the dashboard
+    *_updated(40, "vpn.example.com"),
+    # Edited with a wrong password: it fails on every cycle since then.
+    (14, "host_updated", "nas.example.com", None, "Host nas.example.com updated"),
+    (LAST_CHECK + 10, "host_failed", "nas.example.com", None, AUTH_ERROR),
+    (LAST_CHECK + 5, "host_failed", "nas.example.com", None, AUTH_ERROR),
+    (LAST_CHECK, "host_failed", "nas.example.com", None, AUTH_ERROR),
+    # Added after the last check, so still pending
+    *_created(1, "media.example.com"),
 ]
 
 
@@ -110,39 +125,26 @@ def _seed_admin() -> None:
         )
 
 
-def _seed_hosts(now: datetime, repo: SqliteRepository) -> None:
-    for hostname, username, password, status, error, age in HOSTS:
-        repo.create_host(hostname, username, password)
-        if status is not None:
-            repo.update_host_status(hostname, status, error)
-            # `update_host_status` sets last_update=now(); override to a
-            # controlled past timestamp so the dashboard shows realistic
-            # "X minutes ago" wording.
-            with get_db_session() as db:
-                row = db.query(Host).filter_by(hostname=hostname).first()
-                row.last_update = now - timedelta(minutes=age)
-
-
-def _seed_history(now: datetime) -> None:
+def _seed_timeline(now: datetime) -> None:
+    """Write the history and the hosts in the state the history leaves them."""
     with get_db_session() as db:
-        for action, hostname, ip, details, age in HISTORY_EVENTS:
-            db.add(
-                History(
-                    action=action,
-                    hostname=hostname,
-                    ip=ip,
-                    details=details,
-                    timestamp=now - timedelta(hours=age),
-                )
-            )
+        hosts = {name: Host(hostname=name, username=user, password=encrypt_password(pw)) for name, user, pw in HOSTS}
+        for i, (age, action, hostname, ip, details) in enumerate(TIMELINE):
+            # One second apart: events of the same cycle keep their order.
+            at = now - timedelta(minutes=age) + timedelta(seconds=i)
+            db.add(History(action=action, hostname=hostname, ip=ip, details=details, timestamp=at))
 
-
-def _refresh_state_last_check(now: datetime) -> None:
-    """Bring `state.last_check` forward to now so the dashboard shows a recent check."""
-    with get_db_session() as db:
-        row = db.query(State).filter_by(id=1).first()
-        if row:
-            row.last_check = now
+            host = hosts.get(hostname)
+            if host is None:
+                continue
+            if action == "host_created":
+                host.created_at = at
+            elif action == "host_failed" or details == DNS_OK:
+                host.last_update = at
+                host.last_status = action == "host_updated"
+                host.last_error = None if host.last_status else details
+        db.add_all(hosts.values())
+        db.add(State(id=1, current_ip=PUBLIC_IP, last_check=now - timedelta(minutes=LAST_CHECK)))
 
 
 def seed(reset: bool = False) -> None:
@@ -160,26 +162,16 @@ def seed(reset: bool = False) -> None:
             sys.exit(1)
         _wipe()
 
-    repo = SqliteRepository()
-    now = _utcnow()
-
     _seed_admin()
-    repo.init_default_settings()
-    repo.set_ip(PUBLIC_IP)  # writes State row + a "ip_changed" history entry
-    _seed_hosts(now, repo)  # 5 host_created + 4 host_updated/host_failed entries
-    _seed_history(now)  # synthetic past events
-    _refresh_state_last_check(now)
+    SqliteRepository().init_default_settings()
+    _seed_timeline(_utcnow())
 
-    print(
-        f"Seeded: 1 admin, {len(HOSTS)} hosts, "
-        f"{len(HISTORY_EVENTS)} synthetic history events (plus the rows "
-        f"emitted by repo calls), public IP {PUBLIC_IP}."
-    )
+    print(f"Seeded: 1 admin, {len(HOSTS)} hosts, {len(TIMELINE)} history events, public IP {PUBLIC_IP}.")
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Seed the dev database with demo fixtures (5 hosts, mixed health, ~25 history rows)."
+        description="Seed the dev database with demo fixtures (5 hosts, mixed health, one week of history)."
     )
     parser.add_argument(
         "--reset",

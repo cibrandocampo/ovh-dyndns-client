@@ -14,13 +14,13 @@
  *     project-root Makefile `screenshots` target).
  *   - The seed has been run (`python /scripts/seed.py --reset` inside
  *     the dev container) so the dashboard renders realistic data.
- *   - The seeded admin (admin / admin, must_change_password=False)
+ *   - The seeded admin (admin / admin123 in the dev compose, must_change_password=False)
  *     reaches the dashboard directly without a forced password change.
  *
  * Env (all optional):
  *   BASE_URL          API root            (default http://localhost:8000)
  *   E2E_USERNAME      Login user          (default admin)
- *   E2E_PASSWORD      Login password      (default admin)
+ *   E2E_PASSWORD      Login password      (default admin123)
  *   SCREENSHOTS_DIR   Output directory    (default /screenshots)
  *
  * Manual run:
@@ -40,7 +40,7 @@ import { join } from 'path'
 
 const BASE_URL = (process.env.BASE_URL ?? 'http://localhost:8000').replace(/\/$/, '')
 const USERNAME = process.env.E2E_USERNAME ?? 'admin'
-const PASSWORD = process.env.E2E_PASSWORD ?? 'admin'
+const PASSWORD = process.env.E2E_PASSWORD ?? 'admin123'
 const OUT = process.env.SCREENSHOTS_DIR ?? '/screenshots'
 
 async function login(page) {
