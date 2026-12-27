@@ -130,13 +130,16 @@ jobs:
           build-args: |
             APP_VERSION=${{ steps.version.outputs.value }}
       
+      - name: Prepare the Docker Hub description
+        run: sed '/<!-- hub:skip/,/<!-- hub:end/d' README.md > dockerhub.md
+
       - name: Update Docker Hub description
         uses: peter-evans/dockerhub-description@v5
         with:
           username: ${{ secrets.DOCKER_USERNAME }}
           password: ${{ secrets.DOCKER_PASSWORD }}
           repository: cibrandocampo/ovh-dyndns-client
-          readme-filepath: ./README.md
+          readme-filepath: ./dockerhub.md
       
       - name: Build summary
         run: |
