@@ -44,7 +44,10 @@ Every page except the API docs carries a strict CSP (`'self'` only, see `src/api
   fastapi-react-template: the current tab is a pill with icon and label, the others show only the icon (the
   label stays in the DOM as their name). `slidePill()` moves the pill in step with the labels' 200 ms
   transitions in `style.css`: change both together. Anything fixed or at the end of a page clears the bar
-  with `--nav-h` plus the bottom safe area. The bar is sized in px so that every tab fits with large text. Log out is in the header.
+  with `--nav-h` plus the bottom safe area.
+  The bar is sized in px so that every tab fits with large text.
+- The header has Log out and the notice of failed hosts. Read the status only with `fetchStatus()`, which updates
+  the notice and drops late responses; a section that does not show the status calls `loadFailingHosts()`.
 - After a page change caused by the user, `focusPage(id)` moves the focus to the new page.
 - Hiding uses the `.hidden` class, never inline styles.
 
