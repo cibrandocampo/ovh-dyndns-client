@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1, viewport-fit=cover">
     <meta name="text-scale" content="scale">
     <meta name="color-scheme" content="light dark">
     <title>OVH DynDNS Client</title>
@@ -11,8 +11,8 @@
     <link rel="apple-touch-icon" href="/static/icons/apple-touch-icon-180x180.png">
     <link rel="manifest" href="/static/icons/manifest.json">
     <meta name="theme-color" content="#454961">
-    <link rel="stylesheet" href="/static/css/style.css?v=2">
-    <script src="/static/js/app.js?v=2" defer></script>
+    <link rel="stylesheet" href="/static/css/style.css?v=3">
+    <script src="/static/js/app.js?v=3" defer></script>
 </head>
 <body>
     <!-- Login page -->
@@ -68,45 +68,14 @@
     <!-- Dashboard -->
     <div id="dashboard" class="page hidden">
         <a href="#main-content" id="skip-link" class="skip-link">Skip to content</a>
-        <header class="navbar">
-            <div class="nav-brand">
+        <header class="header">
+            <div class="brand">
                 <img src="/static/icons/source.svg" alt="" width="24" height="24">
-                <span class="nav-brand-label">OVH DynDNS Client</span>
+                <span>OVH DynDNS Client</span>
             </div>
-            <nav>
-                <ul class="nav-links">
-                    <li>
-                        <a href="#status" data-section="status" class="nav-link">
-                            <svg class="icon icon-sm" aria-hidden="true"><use href="/static/icons.svg#i-activity"/></svg>
-                            <span class="nav-link-label">Status</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#hosts" data-section="hosts" class="nav-link">
-                            <svg class="icon icon-sm" aria-hidden="true"><use href="/static/icons.svg#i-server"/></svg>
-                            <span class="nav-link-label">Hosts</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#history" data-section="history" class="nav-link">
-                            <svg class="icon icon-sm" aria-hidden="true"><use href="/static/icons.svg#i-clock"/></svg>
-                            <span class="nav-link-label">History</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#settings" data-section="settings" class="nav-link">
-                            <svg class="icon icon-sm" aria-hidden="true"><use href="/static/icons.svg#i-settings"/></svg>
-                            <span class="nav-link-label">Settings</span>
-                        </a>
-                    </li>
-                    <li>
-                        <button type="button" id="logout-link" class="nav-link">
-                            <svg class="icon icon-sm" aria-hidden="true"><use href="/static/icons.svg#i-log-out"/></svg>
-                            <span class="nav-link-label">Log out</span>
-                        </button>
-                    </li>
-                </ul>
-            </nav>
+            <button type="button" id="logout-link" class="btn-icon" aria-label="Log out" title="Log out">
+                <svg class="icon" aria-hidden="true"><use href="/static/icons.svg#i-log-out"/></svg>
+            </button>
         </header>
 
         <main id="main-content" class="main-content">
@@ -232,6 +201,35 @@
                 <p id="app-version" class="app-version">dev</p>
             </section>
         </main>
+
+        <nav class="bottom-nav" aria-label="Main">
+            <ul class="nav-links">
+                <li>
+                    <a href="#status" data-section="status" class="nav-link">
+                        <svg class="icon" aria-hidden="true"><use href="/static/icons.svg#i-activity"/></svg>
+                        <span class="nav-link-label">Status</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#hosts" data-section="hosts" class="nav-link">
+                        <svg class="icon" aria-hidden="true"><use href="/static/icons.svg#i-server"/></svg>
+                        <span class="nav-link-label">Hosts</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#history" data-section="history" class="nav-link">
+                        <svg class="icon" aria-hidden="true"><use href="/static/icons.svg#i-clock"/></svg>
+                        <span class="nav-link-label">History</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#settings" data-section="settings" class="nav-link">
+                        <svg class="icon" aria-hidden="true"><use href="/static/icons.svg#i-settings"/></svg>
+                        <span class="nav-link-label">Settings</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
     </div>
 
     <!-- Host dialog (add and edit) -->
